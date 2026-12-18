@@ -1,14 +1,25 @@
 [workspace]
-members  = ["apps/*"]
+members  = ["apps/*", "packages/*"]
 resolver = "3"
 
 [workspace.package]
-authors     = ["acgxv <xv@acg.box>"]
+authors     = ["acgxv <hi@acg.box>"]
 description = "Native macOS volume control through a HAL driver and headless service."
 edition     = "2024"
 license     = "GPL-3.0-only"
 repository  = "https://github.com/acg-box/volume-bridge"
 version     = "0.2.3"
+
+[workspace.lints.rust]
+missing_docs              = "warn"
+unused_crate_dependencies = "warn"
+
+[workspace.lints.clippy]
+all              = { level = "warn", priority = -1 }
+too_many_lines   = "warn"
+unwrap_used      = "warn"
+use_self         = "warn"
+wildcard_imports = "warn"
 
 [workspace.dependencies]
 serde      = { version = "~1.0", features = ["derive"] }

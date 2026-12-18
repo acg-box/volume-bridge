@@ -61,6 +61,9 @@ Open the next installation package with the original display connected. See [upd
 
 ## Development
 
+Run `cargo make check-deps` to check Rust dependencies with `cargo-machete` and
+`cargo-deny` and to audit the npm lockfile without running install scripts.
+
 Use the [build and test guide](openwiki/development/build-and-dependencies.md) for repository commands and dependencies. Follow the [release procedure](openwiki/operations/releases.md) to sign, notarize, and publish packages from a Mac.
 
 ### Architecture

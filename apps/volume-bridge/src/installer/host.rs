@@ -1,11 +1,8 @@
 use std::{
 	env,
-	fs::{self, File, OpenOptions, Permissions},
+	fs::{self, File, OpenOptions, Permissions, TryLockError},
 	io::{ErrorKind, Write as _},
-	os::{
-		fd::AsRawFd,
-		unix::fs::{OpenOptionsExt, PermissionsExt},
-	},
+	os::unix::fs::{OpenOptionsExt as _, PermissionsExt as _},
 	path::{Path, PathBuf},
 	process::{self, Command},
 	sync::OnceLock,
@@ -23,7 +20,6 @@ use crate::installer::{
 
 unsafe extern "C" {
 	fn geteuid() -> u32;
-	fn flock(fd: i32, operation: i32) -> i32;
 }
 
 static DESKTOP: OnceLock<Desktop> = OnceLock::new();
@@ -58,9 +54,11 @@ pub(super) fn root_lock() -> Result<Session> {
 		.mode(0o600)
 		.open("/var/run/com.acgbox.volumebridge.installer.lock")?;
 
-	// SAFETY: The file descriptor is owned by file and remains open for the transaction.
-	if unsafe { flock(file.as_raw_fd(), 2 | 4) } != 0 {
-		return Err("Another VolumeBridge installation is in progress.".into());
+	match file.try_lock() {
+		Ok(()) => {},
+		Err(TryLockError::WouldBlock) =>
+			return Err("Another VolumeBridge installation is in progress.".into()),
+		Err(TryLockError::Error(error)) => return Err(error.into()),
 	}
 
 	let (uid, user) = console_user()?;
