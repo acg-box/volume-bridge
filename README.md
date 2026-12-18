@@ -61,6 +61,8 @@ Open the next installation package with the original display connected. See [upd
 
 ## Development
 
+Use `cargo make lint` to apply automatic fixes and `cargo make fmt` to format the source.
+
 Run `cargo make check-deps` to check Rust dependencies with `cargo-machete` and
 `cargo-deny` and to audit the npm lockfile without running install scripts.
 

@@ -8,7 +8,7 @@ skip_core_tasks      = true
 
 [tasks.check]
 clear        = true
-dependencies = ["build-native", "typecheck", "lint", "test"]
+dependencies = ["build-native", "typecheck", "lint", "fmt", "test"]
 
 [tasks.typecheck]
 args    = ["node_modules/typescript/bin/tsc", "--noEmit", "--project", "tsconfig.json"]
@@ -43,10 +43,7 @@ command = "node"
 [tasks.lint]
 dependencies = ["lint-rust", "lint-typescript", "lint-vstyle"]
 
-[tasks.lint-fix]
-dependencies = ["lint-fix-rust", "lint-fix-typescript", "lint-fix-vstyle"]
-
-[tasks.lint-fix-rust]
+[tasks.lint-rust]
 args = [
 	"clippy",
 	"--fix",
@@ -61,42 +58,15 @@ args = [
 ]
 command = "cargo"
 
-[tasks.lint-fix-typescript]
+[tasks.lint-typescript]
 args    = ["node_modules/oxlint/bin/oxlint", "--fix", "scripts"]
 command = "node"
 
-[tasks.lint-fix-vstyle]
-dependencies = ["lint-fix-vstyle-rust"]
-
-[tasks.lint-fix-vstyle-rust]
+[tasks.lint-vstyle]
 args = [
 	"--locked",
 	"vstyle",
 	"tune",
-	"--language",
-	"rust",
-	"--workspace",
-	"--all-features",
-	"--strict",
-]
-command = "cargo"
-
-[tasks.lint-rust]
-args    = ["clippy", "--locked", "--all-features", "--all-targets", "--workspace", "--", "-D", "warnings"]
-command = "cargo"
-
-[tasks.lint-typescript]
-args    = ["node_modules/oxlint/bin/oxlint", "scripts"]
-command = "node"
-
-[tasks.lint-vstyle]
-dependencies = ["lint-vstyle-rust"]
-
-[tasks.lint-vstyle-rust]
-args = [
-	"--locked",
-	"vstyle",
-	"curate",
 	"--language",
 	"rust",
 	"--workspace",
