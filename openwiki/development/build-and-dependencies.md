@@ -4,8 +4,8 @@ title: Build, tests, and dependencies
 description: Repository-owned build and validation commands, tool selection, native linkage, dependency provenance, and documentation ownership.
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-28T15:36:45.406Z
+  - by: openwiki/0.10.0
+    at: 2026-12-18T09:44:42.779Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-faabd6d6bc9acd8ff6590dc8
     resource: repo://vendor/libaspl/UPSTREAM.md
-generated: { by: "codex", at: "2026-11-28T15:36:45.406Z" }
+generated: { by: "codex", at: "2026-12-18T09:44:42.779Z" }
 ---
 
 # Build, tests, and dependencies
@@ -44,9 +44,11 @@ cargo make check
 | Task | Responsibility |
 | --- | --- |
 | `cargo make build` | Build the native driver and SDK adapter, then the Rust release binary. |
-| `cargo make check` | Build native targets, type-check TypeScript, run lint, and run native, Rust, and Node tests. |
+| `cargo make check` | Build native targets, type-check TypeScript, apply lint fixes and formatting, then run the native, Rust and Node tests. |
 | `cargo make test` | Run native tests, cargo-nextest, and Node tests. |
-| `cargo make fmt` | Apply nightly rustfmt, Taplo, and oxfmt. Formatting is separate from the check task. |
+| `cargo make lint` | Apply Clippy, Oxlint and vstyle fixes. |
+| `cargo make fmt` | Format Rust, TOML and TypeScript files with nightly rustfmt, Taplo and Oxfmt. |
+| `cargo make check-deps` | Check unused Rust dependencies, Cargo policy and npm advisories separately. |
 | `cargo make list-template-markers` | Report tracked template markers for adoption review. |
 | `cargo make build-package-local` | Build local test packages with an explicitly selected code-signing identity. |
 | `cargo make build-package` | Build and invoke the credential-injected release signer. |
@@ -81,6 +83,7 @@ policy.
 
 ## Local checks and dependency updates
 
+Review the diff after `lint`, `fmt` or `check`.
 Run `cargo make check` and `cargo make build` on the development Mac before
 a release. Dependabot checks Cargo and npm daily and groups updates to the
 TypeScript toolchain.
