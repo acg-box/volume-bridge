@@ -16,25 +16,25 @@
       "completedRunId": "d10e5d8f-e1b6-4ede-8b9f-cdf3468aa782"
     },
     "/openwiki/development/build-and-dependencies.md": {
-      "pageVersion": "sha256:d42617a53771a08eecc8d53f6e7cc736ee33afc8c243dc70fe2dd2b797b09468",
+      "pageVersion": "sha256:acc8a292c99d5812f0626edbb06dbe7fe3bbdb33334b233fdc354ecfc800686d",
       "completedBy": "codex",
-      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5",
-      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
-      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04"
+      "completedRunId": "ff5f6b07-4b02-488f-802d-cec2aee31bff",
+      "gitHead": "92bf0e1d5bfccf9a6a4edbb9fb50fe6de6e204d3",
+      "sourceFingerprint": "sha256:7c9a4fff2c70155d85b9291d66a58cce17bc120c6410b8bbd5bfbbebba50fc9a"
     },
     "/openwiki/operations/releases.md": {
+      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
+      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04",
       "pageVersion": "sha256:b551da316f0217402907f55ba85fb56e3ebcd471a85d7c6746b2f5e7688b7390",
       "completedBy": "codex",
-      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5",
-      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
-      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04"
+      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5"
     },
     "/openwiki/quickstart.md": {
+      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
+      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04",
       "pageVersion": "sha256:76791eaf7ed2d0e4c4f2acb282fca68c7ba3510ae4d2c8fc758fe902251e9029",
       "completedBy": "codex",
-      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5",
-      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
-      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04"
+      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5"
     },
     "/openwiki/verification/acceptance.md": {
       "gitHead": "a2441822b7301d2c98e64aa1832dde2d6aa47d84",
