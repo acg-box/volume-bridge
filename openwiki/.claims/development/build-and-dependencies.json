@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:acc8a292c99d5812f0626edbb06dbe7fe3bbdb33334b233fdc354ecfc800686d",
+  "pageVersion": "sha256:72b63515c93bd9c52b29b312bee449d453baccaee81bcef69b7d7b1bfe794b7e",
   "claims": [
     {
       "id": "claim_2b29154a8e5a413fb44ec37a14f1c207",
@@ -46,15 +46,19 @@
     },
     {
       "id": "claim_b1798dacfb4740e6a75423d06cbd6fde",
-      "statement": "Package metadata selects Node 26.13.1 and npm 11.20.0 and restricts direct development dependencies to one minor series. The lockfile resolves oxfmt 0.80.0 and tinypool 2.2.0.",
+      "statement": "Package metadata selects Node 26.13.1 and npm 11.20.0 and restricts each direct development dependency to one minor series. The lockfile records the direct dependency from oxfmt to tinypool.",
       "evidence": [
         {
-          "resource": "repo://package-lock.json",
-          "version": "repo-file-v1:sha256:3a68ec3a5921f7a6305291c7436aa5219fae0ee0d3f5be41029ccc5c64cdc197"
+          "resource": "repo://package-lock.json#L1166-L1174",
+          "version": "repo-lines-v1:sha256:2846ac0c9e2c9dcda0bb928a97e17f57ad53ca7d7d94271d1013b404658a4cdd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjNzM5NmJmZWZmYTU2MzUwYjdhYTE3Y2U5ZDQzZjZjZDExZjM2ZjM5NmE1NThmMWQ5MWYzMjM4NThlN2UxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM0YmFhNzQzNzdkMWQwMjllODg5ZDMyOTRiNjAwN2RmNDZjMjAwODQzMDg3M2E5Y2E3YmI0NTBlNjAyYWRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBhZGM1YTE0NzYzMTIzMThmMGFmYjA5OGZhYTM5ZDdiZDNlMWMyOWEwNjFjNjgzOGFiMTZmZWYwMWZkYTJjZiJ9"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:ccd136c2da188a2ec16728f48b4f01c60e2bba4f862298cdec2a2dbddcf85006"
+          "resource": "repo://package-lock.json#L1289-L1295",
+          "version": "repo-lines-v1:sha256:15c53669d9a30fa1b4e443cc1f00f88003c90f9732c54001c902f9347ef21a58:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE1OGQ0NGZkYWNhOWIwNmQ1MzQ5YzY2M2YzOTk3MmFhNzJkZTJkMGNkZmIyODc0ZjY3OTVmYjcwYThmZTJmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY1NGY4ZTM1NTc3YjFlY2FlMDQ3MGUyNmU3NjRhYTVhNTk2NGUyN2E1YTgxZWViY2I1YTlmYTM0ZTEyNjFjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA5YzJkYWExZmQzNjg4YThmOGU0ZDQzMjgyZWMwYTBkOTk5YjNiNjYxODVjYWQyY2FkMmYxYzkyOGE0ODQwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA1OTFkMWZiMzA3NTFjMDk4MmFhNmNlOGI4NjkxNmRjOGRjZGNhOWJkY2U1NDU2NGQ3ZTNjMGEyNTljODc2ZiJ9"
+        },
+        {
+          "resource": "repo://package.json#L6-L29",
+          "version": "repo-lines-v1:sha256:9198233447315f7b1587e434e0ebad46195bbb051aa634162051f4446366812f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYzRkZTdlZDM1YTIzMzY0NTM5ODY0ZGFkYjkzOGI4NzIzMzM3OTE3OWQ2MjkyYjlmZjVmNjE5YTZjMTMxNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MjgyYTNlOTlmNzlkYWFiNTYxMDZmODI3NjllMGU1ZmMzMzNjOWQzNTUzNzI0M2NiZjNiNWM5NDNlOWMyNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MGNlNjg0NTIzNTY4ODZlZThlY2QzNzc2NjM2ZWU2NGQ4Mzk4YTY0NWU1ZjJkOGVmNWNkOGExMDJkNzQ4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -99,6 +103,6 @@
   ],
   "verification": {
     "by": "openwiki/0.10.0",
-    "at": "2026-12-18T09:44:42.779Z"
+    "at": "2026-12-18T15:30:04.800Z"
   }
 }
