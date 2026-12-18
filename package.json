@@ -5,10 +5,10 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "~26.6",
-    "oxfmt": "~0.80",
-    "oxlint": "~1.95",
-    "oxlint-tsgolint": "~7.0",
-    "typescript": "~7.0"
+    "oxfmt": "~0.83",
+    "oxlint": "~1.98",
+    "oxlint-tsgolint": "~7.1",
+    "typescript": "~7.1"
   },
   "devEngines": {
     "packageManager": {
