@@ -5,7 +5,7 @@ description: Repository-owned build and validation commands, tool selection, nat
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-18T09:44:42.779Z
+    at: 2026-12-18T15:30:04.800Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-faabd6d6bc9acd8ff6590dc8
     resource: repo://vendor/libaspl/UPSTREAM.md
-generated: { by: "codex", at: "2026-12-18T09:44:42.779Z" }
+generated: { by: "codex", at: "2026-12-18T15:30:04.800Z" }
 ---
 
 # Build, tests, and dependencies
@@ -103,8 +103,8 @@ control destructor out of line and put stream-format field initializers in SDK
 order. The [upstream receipt](../../vendor/libaspl/UPSTREAM.md) records these changes
 and preserves license provenance.
 
-oxfmt 0.80.0 selects tinypool 2.2.0 directly. The lockfile records its registry
-archive and integrity digest. Earlier dependency decisions are in the
+Oxfmt depends directly on tinypool. The [npm lockfile](../../package-lock.json)
+records their exact versions, registry URLs and integrity digests. Earlier dependency decisions are in the
 [historical dependency record](https://github.com/acg-box/volume-bridge/blob/c8245e621c5e50ce92786d3dfc7ae7c78d66dcca/docs/dependencies.md).
 
 The package builder copies the project license, Rust dependency license files,
