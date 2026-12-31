@@ -4,9 +4,11 @@ title: Signed package releases
 description: Publish a signed and notarized package from the tagged checkout on an Apple Silicon Mac.
 tags: [release, github-actions, signing, notarization, packaging]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-28T15:36:45.406Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T16:51:43.547Z
 sources:
+  - id: openwiki-source-4d1d392666be6dfdd7a91a2e
+    resource: repo://.github/workflows/release.yml
   - id: openwiki-source-8d09f1841cdf2cefe9712c29
     resource: repo://scripts/release/assets.ts
   - id: openwiki-source-c57ff1a8ecf10bead6141c8d
@@ -19,13 +21,14 @@ sources:
     resource: repo://scripts/release/sign.ts
   - id: openwiki-source-58698e61f4d6301a548ead2f
     resource: repo://scripts/release/source.ts
-generated: { by: "codex", at: "2026-11-28T15:36:45.406Z" }
+generated: { by: "codex", at: "2026-12-31T16:51:43.547Z" }
 ---
 
 # Signed package releases
 
-Build the driver and service on the release Mac. Sign and notarize both product
-archives, verify their bytes, and publish them to GitHub Releases.
+A new annotated release tag starts the [release workflow](../../.github/workflows/release.yml).
+The Mac job tests and packages the driver and service. The Linux job verifies
+and publishes the two packages and their manifest.
 
 ## Release unit and source identity
 
@@ -53,8 +56,8 @@ after a tag push require a new version, even if publication failed.
 ## Release credentials
 
 Run checks and the unsigned build before starting the signer. Inject the
-release credentials only into the signing process. The publisher uses the
-operator's authenticated GitHub CLI session with release write access.
+release credentials only into the signing process. The publisher uses the temporary GitHub token in the `release` environment.
+Only this job has permission to write repository contents.
 
 The signing step consumes these organization-secret names:
 
@@ -126,11 +129,10 @@ bytes rather than comparing them with a fresh signed build.
    `cargo make build` from that checkout.
 3. Create the annotated tag, verify it with `node scripts/release/source.ts vX.Y.Z`,
    and push the verified tag.
-4. Run `node scripts/release/sign.ts` with the seven signing credentials injected
-   into that process. Inspect the notarization results for both packages.
-5. Run `node scripts/release/assets.ts` to create `target/release-assets/`.
-   Run `node scripts/release/publish.ts` to verify the draft downloads, publish
-   the release, and verify the public downloads and latest release ID.
+4. Review the package job. It runs `sign.ts`, `assets.ts` and the local
+   publisher check. Do not start a second publication from the Mac.
+5. Review the deployment to the `release` environment. The publisher checks
+   the draft downloads, publishes the release and verifies the public downloads.
 6. On the destination Mac, verify the downloaded packages with
    `pkgutil --check-signature`, `xcrun stapler validate`, and
    `spctl --assess --type install`. Record hardware acceptance separately.

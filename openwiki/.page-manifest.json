@@ -16,18 +16,18 @@
       "completedRunId": "d10e5d8f-e1b6-4ede-8b9f-cdf3468aa782"
     },
     "/openwiki/development/build-and-dependencies.md": {
+      "gitHead": "07ea6f582e22847c02463008e4146f1f862026bc",
+      "sourceFingerprint": "sha256:ceec4058cb6c7a2b7e06a6bdf96884335fa6ed4b9a5b596f70a1914a0ec88a86",
       "pageVersion": "sha256:1c353e458ad3d02a02a3ec58733aa1d7745f5bbf636184224832433837ab4e60",
       "completedBy": "codex",
-      "completedRunId": "5fc89892-3b31-4d17-b5c7-a1bdbaa8804b",
-      "gitHead": "07ea6f582e22847c02463008e4146f1f862026bc",
-      "sourceFingerprint": "sha256:ceec4058cb6c7a2b7e06a6bdf96884335fa6ed4b9a5b596f70a1914a0ec88a86"
+      "completedRunId": "5fc89892-3b31-4d17-b5c7-a1bdbaa8804b"
     },
     "/openwiki/operations/releases.md": {
-      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
-      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04",
-      "pageVersion": "sha256:b551da316f0217402907f55ba85fb56e3ebcd471a85d7c6746b2f5e7688b7390",
+      "pageVersion": "sha256:1342ef2f8afd6ac74f7f119400a39a563e4f60e6f5809f1dd0b0394d5c168ffe",
       "completedBy": "codex",
-      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5"
+      "completedRunId": "7c2c2c2e-233b-4acf-8d93-ab6837dc0a8f",
+      "gitHead": "bb3b61a4041f8f194e78657e876d7f758367eb2c",
+      "sourceFingerprint": "sha256:2005b33c0dca19010c20f170a35807d0c1013694538683577ba788fe02068474"
     },
     "/openwiki/quickstart.md": {
       "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
