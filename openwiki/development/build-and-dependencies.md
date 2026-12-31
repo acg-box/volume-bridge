@@ -4,11 +4,11 @@ title: Build, tests, and dependencies
 description: Repository-owned build and validation commands, tool selection, native linkage, dependency provenance, and documentation ownership.
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T15:30:04.800Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T14:42:27.973Z
 sources:
-  - id: openwiki-source-79b37831c9c81206da1d88ec
-    resource: repo://.github/dependabot.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-9ec1a584061158fcfc6acaae
     resource: repo://apps/volume-bridge/build.rs
   - id: openwiki-source-589635d050c1ba0499df0c29
@@ -21,7 +21,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-faabd6d6bc9acd8ff6590dc8
     resource: repo://vendor/libaspl/UPSTREAM.md
-generated: { by: "codex", at: "2026-12-18T15:30:04.800Z" }
+generated: { by: "codex", at: "2026-12-31T14:42:27.973Z" }
 ---
 
 # Build, tests, and dependencies
@@ -85,8 +85,7 @@ policy.
 
 Review the diff after `lint`, `fmt` or `check`.
 Run `cargo make check` and `cargo make build` on the development Mac before
-a release. Dependabot checks Cargo and npm daily and groups updates to the
-TypeScript toolchain.
+a release.
 
 ## Dependency ownership and licenses
 

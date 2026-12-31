@@ -16,11 +16,11 @@
       "completedRunId": "d10e5d8f-e1b6-4ede-8b9f-cdf3468aa782"
     },
     "/openwiki/development/build-and-dependencies.md": {
-      "pageVersion": "sha256:72b63515c93bd9c52b29b312bee449d453baccaee81bcef69b7d7b1bfe794b7e",
+      "pageVersion": "sha256:1c353e458ad3d02a02a3ec58733aa1d7745f5bbf636184224832433837ab4e60",
       "completedBy": "codex",
-      "completedRunId": "95bc12e8-a3a0-42ef-aaf8-880e8ac09d19",
-      "gitHead": "89e560f998bc7fe4e27ffcadbd4c9d8fdc6810e5",
-      "sourceFingerprint": "sha256:f9d3b7b1b64153b301fad994c78981bb14f1cd25c7419bd4e1ed861c05af6d72"
+      "completedRunId": "5fc89892-3b31-4d17-b5c7-a1bdbaa8804b",
+      "gitHead": "07ea6f582e22847c02463008e4146f1f862026bc",
+      "sourceFingerprint": "sha256:ceec4058cb6c7a2b7e06a6bdf96884335fa6ed4b9a5b596f70a1914a0ec88a86"
     },
     "/openwiki/operations/releases.md": {
       "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
