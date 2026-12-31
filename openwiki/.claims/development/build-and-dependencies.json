@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:72b63515c93bd9c52b29b312bee449d453baccaee81bcef69b7d7b1bfe794b7e",
+  "pageVersion": "sha256:1c353e458ad3d02a02a3ec58733aa1d7745f5bbf636184224832433837ab4e60",
   "claims": [
     {
       "id": "claim_2b29154a8e5a413fb44ec37a14f1c207",
@@ -64,15 +64,19 @@
     },
     {
       "id": "claim_7512db82dfe44b229a0201fe9e51cef2",
-      "statement": "The development Mac runs the repository check and build tasks. Dependabot checks Cargo and npm daily and groups TypeScript toolchain updates.",
+      "statement": "The development Mac runs the repository check and build tasks before release.",
       "evidence": [
         {
-          "resource": "repo://.github/dependabot.yml",
-          "version": "repo-file-v1:sha256:148446982cfab31d6c3f189108f75e4b00da75461846414442d0d164b5fe5fe6"
+          "resource": "repo://AGENTS.md#L6-L8",
+          "version": "repo-lines-v1:sha256:32dd1606fef3675f639fb613fc9df940a03f94fd07a203dd3ba2cd1809698b67:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA0MDU5MzRjZGY0YzhlNmRiM2Y4YjcwMzQ5ZWRhMjJhNmM2YTQ5NzhkODc4NzM5M2ExMzgzZjdiNDdiZGJkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQwZWU5NzkzZTI0N2EzY2RlNTQwODQyMzYyZDcwMTk4YjZjZjFlNjA3MmEyNjI0MWI1M2M2YzAzNGE3OGVhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgyZDMzOTEwOTNlODhhOTgxYmM1ZDA5Y2ZhMzhiMDYzMzMzYjNmNDkzODc2MmM1Y2E0MGU3YjkzMjJkMjQ4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZlNTQ0M2YwYjU1YWYzMTUwYjA0NWIzOWNkNjMzZjhlZmE1YTczMjViMzYzYzA3NTFiZmE3NTBkMTg3MWRkMyJ9"
         },
         {
-          "resource": "repo://Makefile.toml",
-          "version": "repo-file-v1:sha256:9651cdb69efe43d83dad5c4b3029206dbfac24e7352283836466d01e4badf81d"
+          "resource": "repo://Makefile.toml#L9-L11",
+          "version": "repo-lines-v1:sha256:74c6c0ae0cf98504b474523fb5581bdad9bd9beec6b5e987c33b993153ba9b7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3MGQ5NjNmZDJiZDJjM2YzMTFhNTRhNmYwNWRlMWViZWU2ZDA2ZjFjZjYxNjY3MDgzNzVjNGNkYjU2N2ZkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUzOTAxZDA1Y2UzNDFlOWJkNjIxZWRlMWM0YWVhYWY1NzgyZDI4NTUwYTc5OTUyNTIwZmYwMDcxYmRkOTNmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JmMmI5NmJlMzZiYWRjM2YyMGY2ZjM4NjI5OTFhNWY2NDkyMWZiYjkyYjgxZDRhNjYxNjU5Y2IyNDZmYzFkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM5NTJjMmI4NGQwYjhhNzI4OTYzOTcxMDkxOGI0ZmNmMWJkNDA4OGMxZDA1MzhhMzMxNjEzMzIxMmFjYTc4OCJ9"
+        },
+        {
+          "resource": "repo://Makefile.toml#L98-L107",
+          "version": "repo-lines-v1:sha256:3d4015e4655472df2e432dc96c55e911d9f0bca2efa99fd76a0560096c2c83a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNDZmZjc5OGM3M2ZhMDE5NDZmNDM1ZWU0MWJlZDU1NzJlMWYyY2NhOWJhZGFmYjliNjc0MjY5MDVjMDVkOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZWJlYWEzMzhmNDE5ZjllYWFmNmIyYTcwOTIzMGZhYmE1NGQxMWYxODk1ODVlNDU2Mzc0ZTM3Y2VhMzhmMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZjg2NWNhYmYwYzZhYjkyMjFiNTJmYWU1ODEwNmZmYmRkMmI4NTRjMDgxNDg2NDJmMWNiZGY0NzEzMWNkZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZGU2ZjA1NDMwMjFkNDVmNTg2OGU0MTk5OWU1ODAzNGE5Y2Y1NGFhZTdmMmZlNmNmMGRjYWI5YjMyM2MyMDgifQ"
         }
       ]
     },
@@ -102,7 +106,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.10.0",
-    "at": "2026-12-18T15:30:04.800Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-31T14:42:27.973Z"
   }
 }
