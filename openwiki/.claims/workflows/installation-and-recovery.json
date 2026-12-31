@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:812cd9ea8c20066fd93223f53b8f11135bd277b2dccd2cc30bb8d2e4a8de77dc",
+  "pageVersion": "sha256:0eae12b301594e0cd2c11300f10c7773f87793ea7375c49e5107130b2fb038f1",
   "claims": [
     {
       "id": "claim_f71b1b9fcf2b4034b1b5c616aa9e6fde",
@@ -17,16 +17,16 @@
       "statement": "The installer requires administrator execution, takes an exclusive lock, creates a temporary executable helper, and executes audio operations in the signed-in desktop user's session and identity.",
       "evidence": [
         {
-          "resource": "repo://apps/volume-bridge/src/installer/host.rs#L154-L164",
+          "resource": "repo://apps/volume-bridge/src/installer/host.rs#L152-L162",
           "version": "repo-lines-v1:sha256:8c45acfbe0c2b40f98507c038cf116433c6b6c304e0f146df804ea7a8eb1bfbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMDI1YzY0ZjY4YzZkMzMxYTk0NDQ2ZGY4NGFjMjFiNGJhMTBlNTViM2I1YzNlMjEwMDQxZWQyN2IzNmRiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMDEyNjkxMTQ5Zjk5MTYxZjZkMDIyNGFmMmJmOWJmOGZiNDFkMmI5ZjhmOTZlMjhhOWRhZjQxYjNiZDJjOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0Nzg5YTFkY2RiM2E4MjUyZTYyMmY4NTAyMzA0MTE0OGRjY2Y4NzkzZDM5YTYzY2NkMjAwMmQxYjNlYjZiNzIifQ"
         },
         {
-          "resource": "repo://apps/volume-bridge/src/installer/host.rs#L260-L269",
+          "resource": "repo://apps/volume-bridge/src/installer/host.rs#L258-L267",
           "version": "repo-lines-v1:sha256:73b5fd8ef34ffae7b5aa5041880ae66745bf158ad1eaaad148735e4842e3f4a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMDhiZGY2ZmQ3NmQ5NmJiOGI0Y2Q4ZDc5NzBlNGI0MjBhZWFiYjlhZmE1OGJlY2QwOWJjMTI5NzdlOTUxN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMjM4NzA3ZTJmYTEzNjRlOWEyYTRiOWQ5NWNmYTU0ZTY1NTg1NjY1YjliZTVmMGNlNjUwYzRmNzNlMmQ3ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/volume-bridge/src/installer/host.rs#L31-L85",
-          "version": "repo-lines-v1:sha256:982ef1a1684983cc4f4790bf93b6e6edd16f842d79d81a40a5c9563de9882413:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkN2FlYzFjZjU5ZjY0ZWRiNTIyZjM1ZmVmZTcxNzg4M2RjZjM3MDU3MGM2ZWIzZWZhZmM5YmE4ZTdiNjlmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZTA5NjU1OTIzNTdjZGM3OGJiZmU2ZmYwMzk0YzVlZmRhMjhlYmRjZDhmNDVlYzFiMmNmOTdmOTM1Y2Q0NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMDk1ZTgzZjQ1YTYzYzIyY2U3OWQ5ODEzZWZkNmNmYWQ1ZGU3NzhmMTM4MDA3Mzg0N2FlYWY4ZGEzYThjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNDQxMzIxZDU0ZmRjYmUwZWM3MTNiYTg4ZDBlNDE4NTQyZTJhOGYxMDdiZTY1MzVhMjMwNmM3NTAwNTYyMjIifQ"
+          "resource": "repo://apps/volume-bridge/src/installer/host.rs#L27-L83",
+          "version": "repo-lines-v1:sha256:9f3df5ddfdc0c9b225d506b96f4705918e58ac20f7eddc8c5c62028ac96c3bc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkN2FlYzFjZjU5ZjY0ZWRiNTIyZjM1ZmVmZTcxNzg4M2RjZjM3MDU3MGM2ZWIzZWZhZmM5YmE4ZTdiNjlmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZTA5NjU1OTIzNTdjZGM3OGJiZmU2ZmYwMzk0YzVlZmRhMjhlYmRjZDhmNDVlYzFiMmNmOTdmOTM1Y2Q0NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMDk1ZTgzZjQ1YTYzYzIyY2U3OWQ5ODEzZWZkNmNmYWQ1ZGU3NzhmMTM4MDA3Mzg0N2FlYWY4ZGEzYThjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNDQxMzIxZDU0ZmRjYmUwZWM3MTNiYTg4ZDBlNDE4NTQyZTJhOGYxMDdiZTY1MzVhMjMwNmM3NTAwNTYyMjIifQ"
         }
       ]
     },
@@ -153,10 +153,24 @@
           "version": "repo-lines-v1:sha256:a114546e2aa398927ca577466e655881ee35b8534ae9f416f3d219b5f9df8140:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1OTRjMTFlNGI2N2RmZTQ2NDhjMTA2ZWNlMTI2ZTkwMTM3NDA0OGYwZmNkMjU0MzkyZDBmMmE4NWM1OWZlYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkMDJkNDQ3OGQ4YjliMTcxOTFhOTBlODE2ODdhMzRlMjY3ZDhkM2NlNzM2ZDliNjliMmZlZTVkMWFjZWU0NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyMThmZjI5YTNhNmU5YThmMDI0ZjdjYjI1MjZkOTc2YmU1NDUxYmRhMGI3ODM3ZDNmNzc1YmE5ODA4MTRjNzEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9b79a8299e75469dbe8a78aecae7171c",
+      "statement": "The installer replaces the license directory with the package payload, including VolumeBridge.txt and separate dependency notices.",
+      "evidence": [
+        {
+          "resource": "repo://apps/volume-bridge/src/installer.rs#L174-L182",
+          "version": "repo-lines-v1:sha256:073b5794e9d7f547dcaf27165642e9d3e8c55d80a5a4eb754915cb7c0386a0c4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIyMjJhOWZhMjQ5OTdiNzk4NjE0ZmQ2MTcxZDkzMGYwZDFkOTRjN2MxMGMxZTliNGUzMTM0OTEzMTk5NTYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg4NWU1Mjg1ODVhZGU1MzIzNGQ4OWQzYTI0YjQ1NTRmMWEyOTdlZTM0YzNiYTE0YzA5NDEzM2I3ODBiOWZlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIwODM4ZWU0NTljNzk4NmE1NTY5ZGI4N2NhOWRmMTY2ZDJmMzNkMzg4NzhkODZkYzBlNzgwZGU5Yjg1MzI5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE4YWNlZDRlODgwYjQ3ZDVmZDQ5OGJkMWQwNjQzMTU2MTRiZTBlNDZhYzM1ZTFhMjRjNzI2YWE5ZGEwODkxOCJ9"
+        },
+        {
+          "resource": "repo://scripts/package.ts#L149-L155",
+          "version": "repo-lines-v1:sha256:f9a2da105943d3cf8d0403c62aa20bf9474065b12069aac61a88c6e82ff9470a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UzNjYxOWEzZjYzMWQxY2JlZGEzZjMxNzA3MzRlNThlMjhhMDg4ODg3YjI5Nzg3NTQ5YTkxOTljMGMyYWY1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRiNDgzMzM1ZmIyNTdjY2M1YzliZGFiZWZjNTY2ODMwZTk4YTE0YTlmNzAwOTAzMzVhNmZlZGJjNjgzOWM4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY0YmFlZTA1NmIxZTBkZTEzMDQ1NzcwMDhjNDIyMWM0MjQ4N2M3YjVkNzc1MDhmNzRmOTZhNGQ1Nzk4MzgxNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-28T15:22:04.648Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-31T18:15:29.947Z"
   }
 }

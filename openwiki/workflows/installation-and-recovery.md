@@ -4,8 +4,8 @@ title: Installation, calibration, and removal
 description: Install and remove the native packages, understand hardware-volume calibration, and recover a failed Rust-owned installation transaction.
 tags: [installation, calibration, recovery, uninstall, privileges]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-28T15:22:04.648Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T18:15:29.947Z
 sources:
   - id: openwiki-source-81bffa88a98604584a809277
     resource: repo://apps/volume-bridge/native/MonitorVolume.mm
@@ -25,7 +25,7 @@ sources:
     resource: repo://apps/volume-bridge/tests/native/volume.cpp
   - id: openwiki-source-51d9de9b25d94d95ce636d7e
     resource: repo://scripts/package.ts
-generated: { by: "codex", at: "2026-11-28T15:22:04.648Z" }
+generated: { by: "codex", at: "2026-12-31T18:15:29.947Z" }
 ---
 
 # Installation, calibration, and removal
@@ -70,6 +70,9 @@ device number obtained from another process.
 | `/Library/LaunchDaemons/com.acgbox.volumebridge.service.plist` | System Mach service and user-owned daemon process. |
 | `/Library/Logs/VolumeBridge/service.log` | Service output and error log. |
 | `/Library/Application Support/VolumeBridge Transaction/` | Protected backup and journal while an operation is incomplete. |
+
+Open `VolumeBridge.txt` in the licenses directory for the project license.
+The installer replaces the directory on update. See the [license inventory](../development/build-and-dependencies.md#dependency-ownership-and-licenses) for third-party notices.
 
 The receipt uses format version 1 and remains readable from the original
 prototype. JSON updates are written to a temporary file, flushed, and renamed.
