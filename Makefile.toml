@@ -75,12 +75,6 @@ args = [
 ]
 command = "cargo"
 
-# List
-
-[tasks.list-template-markers]
-args    = ["scripts/list-template-markers.ts"]
-command = "node"
-
 # Test
 
 [tasks.test]
