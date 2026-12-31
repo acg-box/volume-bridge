@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'acg-box/volume-bridge' && github.event.created && !github.event.deleted
+    runs-on: macos-26
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Select the project npm version
+        run: |
+          manager=$(node -p 'require("./package.json").packageManager')
+          cd "$RUNNER_TEMP"
+          npm install --global "$manager" --ignore-scripts --no-audit --no-fund
+      - name: Verify the annotated tag, commit and package versions
+        run: |
+          node --input-type=module <<'JS'
+          import {validateSource} from './scripts/release/contract.ts';
+          validateSource(process.env.GITHUB_REF_NAME, process.env.GITHUB_SHA);
+          JS
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: false
+          rustflags: ""
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-make,cargo-deny,cargo-machete
+          fallback: none
+      - name: Test the package tools, driver and service before signing
+        run: |
+          test "$(uname -m)" = arm64
+          cargo make check-deps
+          node --test
+          cargo make build
+          cargo make test-native
+          cargo test --locked --workspace
+
+      - name: Sign, notarize and staple the installer and uninstaller
+        env:
+          ACG_MACOS_DEVELOPER_ID_APPLICATION_P12_BASE64: ${{ secrets.ACG_MACOS_DEVELOPER_ID_APPLICATION_P12_BASE64 }}
+          ACG_MACOS_DEVELOPER_ID_APPLICATION_P12_PASSWORD: ${{ secrets.ACG_MACOS_DEVELOPER_ID_APPLICATION_P12_PASSWORD }}
+          ACG_MACOS_DEVELOPER_ID_INSTALLER_P12_BASE64: ${{ secrets.ACG_MACOS_DEVELOPER_ID_INSTALLER_P12_BASE64 }}
+          ACG_MACOS_DEVELOPER_ID_INSTALLER_P12_PASSWORD: ${{ secrets.ACG_MACOS_DEVELOPER_ID_INSTALLER_P12_PASSWORD }}
+          ACG_MACOS_NOTARY_API_KEY_ID: ${{ secrets.ACG_MACOS_NOTARY_API_KEY_ID }}
+          ACG_MACOS_NOTARY_API_ISSUER_ID: ${{ secrets.ACG_MACOS_NOTARY_API_ISSUER_ID }}
+          ACG_MACOS_NOTARY_API_PRIVATE_KEY_P8: ${{ secrets.ACG_MACOS_NOTARY_API_PRIVATE_KEY_P8 }}
+        run: node scripts/release/sign.ts
+
+      - name: Verify both packages and the release manifest
+        run: |
+          node scripts/release/assets.ts
+          node scripts/release/publish.ts --dry-run target/release-assets "VolumeBridge-${GITHUB_REF_NAME#v}-release.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          if-no-files-found: error
+          retention-days: 1
+          name: packages
+          path: target/release-assets/
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Verify the annotated tag, commit and package versions
+        run: |
+          node --input-type=module <<'JS'
+          import {validateSource} from './scripts/release/contract.ts';
+          validateSource(process.env.GITHUB_REF_NAME, process.env.GITHUB_SHA);
+          JS
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          digest-mismatch: error
+          name: packages
+          path: target/release-assets
+      - name: Verify the draft and publish both packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release/publish.ts

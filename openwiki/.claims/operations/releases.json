@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b551da316f0217402907f55ba85fb56e3ebcd471a85d7c6746b2f5e7688b7390",
+  "pageVersion": "sha256:1342ef2f8afd6ac74f7f119400a39a563e4f60e6f5809f1dd0b0394d5c168ffe",
   "claims": [
     {
       "id": "claim_0af06848041b4816926c661f617ccc79",
@@ -105,10 +105,24 @@
           "version": "repo-lines-v1:sha256:ff5577f6bd7572d3f554885cc44a597f7af7a2be6821a3ed3f400dd9eabeaaae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmFiNTM0N2RkNDIwOWZiZjFiNDUyYmUxNGQ1NTZmZjY0ZDE5OWFiM2M2NDQ5YTk3MjFkZjNlYWNjNTI0N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZTZkOWI5YzhjN2ZkN2MxMGFiNWYzYmJiNDI0ZjI4YzIxM2Y5ZmIxMzMwZjcxNmU4NzQ1N2IyMTVjZmJlNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjN2ZlMmQ0NzJlYzdmMWM2YTg1NzQwZWRiYzgwOGJlOWNiZGNjMDYwOTlkMjQ0NzhjNGM4MDM0MmQ4ZTdhYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYTgwOWJjNGQ5MjBlOTI4YTBjZGQ2MDYzOTNiOTYyOWU4YjIzYzE3N2QxYjczYzcwYzk3YjhkMjFhZTJkNWQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0f8fbd6fad844dce92813d1a3aa3ea01",
+      "statement": "A new annotated version tag runs the Mac package checks and signing. Only the Linux publisher in the release environment receives repository write permission.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L1-L32",
+          "version": "repo-lines-v1:sha256:63a69bee3351947a2a266d835387ebc0c9b2389ceccdbfe9e8a89ad70b417198:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZWVmOTAzMGQwYzcwMjkwMTBjNDYzNTY4OWY1ODMyOGQxMDllNmE4NWVkMWE5MjQ1YjIwZjM5NTViN2RiMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTRlNTE2NmY5ZDVlMTNhYWE2MWM2MmE1YzU1ODc3YTE4YTE3ZDI1OWU0MWRlYmNjZjlkZjYyYjk0YWU4ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMjA1MjRiMjhhN2ZmMTI5MjUzZTk1NGMxOTY5N2JmMzk0YmQzMDM3YmJlMmZkMDNhMDJjNzVlZmM3ODQ4ZWMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release.yml#L46-L109",
+          "version": "repo-lines-v1:sha256:796b7447888f102b9172799934061ae1dc43840a551862d1baf175996bd1036b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMWNkM2M4MTlmNDMxNzhhOWMzNzNlMDk2MTZmODc1NTI0NmQzNmZjYjg5YTQ3YjllMWQwMTllNTE5MzhjN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDNiMWI1Nzg5N2VjZDkxZTVjNmU0MTg4YTRlMWVjMzdjYTc5YWI2NjY1N2YzOWVjODJkMWFmNmE2Mjc2NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0MGNjNzhhMGQyYTEyNTQ0NzZhNWY0N2IyMGU0MDU3ODJkYzQ1N2ZjZDMxY2JjZjE2NzRjNjk0ZjE4OGE2MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-28T15:36:45.406Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-31T16:51:43.547Z"
   }
 }
