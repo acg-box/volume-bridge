@@ -72,7 +72,7 @@ Start with the [OpenWiki quickstart](openwiki/quickstart.md), then follow the au
 
 - [apps/volume-bridge/](apps/volume-bridge/) owns the Rust service, installer, Apple SDK adapter, and HAL driver.
 - [scripts/](scripts/) owns build, packaging, and release programs.
-- [packages/](packages/) is reserved for reusable workspace packages.
+- Create `packages/` when you add a reusable workspace library.
 - [Cargo.toml](Cargo.toml) owns shared Rust metadata and dependencies.
 - [package.json](package.json) and [package-lock.json](package-lock.json) own the pinned TypeScript toolchain.
 - [openwiki/](openwiki/quickstart.md) is the authoritative architecture, operations, and validation guide.

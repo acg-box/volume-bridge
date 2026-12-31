@@ -5,7 +5,7 @@ description: Repository-owned build and validation commands, tool selection, nat
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T18:14:56.251Z
+    at: 2026-12-31T19:34:26.132Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -27,7 +27,7 @@ sources:
     resource: repo://scripts/package.ts
   - id: openwiki-source-faabd6d6bc9acd8ff6590dc8
     resource: repo://vendor/libaspl/UPSTREAM.md
-generated: { by: "codex", at: "2026-12-31T18:14:56.251Z" }
+generated: { by: "codex", at: "2026-12-31T19:34:26.132Z" }
 ---
 
 # Build, tests, and dependencies
@@ -55,7 +55,6 @@ cargo make check
 | `cargo make lint` | Apply Clippy, Oxlint and vstyle fixes. |
 | `cargo make fmt` | Format Rust, TOML and TypeScript files with nightly rustfmt, Taplo and Oxfmt. |
 | `cargo make check-deps` | Check unused Rust dependencies, Cargo policy and npm advisories separately. |
-| `cargo make list-template-markers` | Report tracked template markers for adoption review. |
 | `cargo make build-package-local` | Build local test packages with an explicitly selected code-signing identity. |
 | `cargo make build-package` | Build and invoke the credential-injected release signer. |
 
@@ -66,7 +65,7 @@ and the tag release procedure.
 
 `rust-toolchain.toml` selects stable Rust, the minimal profile, and Clippy. Rust
 formatting explicitly uses nightly rustfmt. The project uses Node 26.13.1 and
-its bundled npm 11.20.0. Direct npm development dependencies allow patch
+npm 12.2.3. Direct npm development dependencies allow patch
 updates within one minor version. The lockfile selects exact packages.
 Do not change host defaults or install replacement tools to bypass a missing
 repository prerequisite.
