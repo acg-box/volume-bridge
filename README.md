@@ -4,15 +4,34 @@
 
 Native macOS volume control for a fixed-volume LG display, with a HAL driver and a background service.
 
-[![License](https://img.shields.io/badge/License-GPLv3%20only-blue.svg)](https://spdx.org/licenses/GPL-3.0-only.html)
+[![License](https://img.shields.io/badge/License-GPLv3%20or%20later-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-OpenWiki-blue)](openwiki/quickstart.md)
 [![Release](https://img.shields.io/github/v/release/acg-box/volume-bridge)](https://github.com/acg-box/volume-bridge/releases)
-[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/acg-box/volume-bridge)](https://github.com/acg-box/volume-bridge/tags)
-[![GitHub last commit](https://img.shields.io/github/last-commit/acg-box/volume-bridge?color=red&style=plastic)](https://github.com/acg-box/volume-bridge)
+
+[Quick start](#quick-start) · [Control the Display](#control-the-display) · [Development](#development)
 
 </div>
 
-## Feature Highlights
+## Quick Start
+
+<a id="status"></a>
+
+This prototype targets one LG ULTRAGEAR+ connected by USB-C to an Apple Silicon Mac. See the [acceptance record](openwiki/verification/acceptance.md) for the tested scope and limitations.
+
+<a id="usage"></a>
+<a id="installation"></a>
+
+### Build from Source
+
+Follow the [OpenWiki build guide](openwiki/development/build-and-dependencies.md) with the repository-selected tools.
+
+### Download Pre-built Packages
+
+Download the installation and removal packages from [GitHub Releases](https://github.com/acg-box/volume-bridge/releases). Follow the [installation guide](openwiki/workflows/installation-and-recovery.md) on the destination Mac.
+
+## Control the Display
+
+<a id="feature-highlights"></a>
 
 ### Native Volume Controls
 
@@ -21,31 +40,6 @@ Use the macOS volume keys, slider, and mute control with **LG ULTRAGEAR+ · Volu
 ### Installation and Recovery
 
 Install a compiled package with Finder. Automatic calibration starts at low volume, and the removal package restores the saved monitor volume.
-
-## Status
-
-This prototype targets one LG ULTRAGEAR+ connected by USB-C to an Apple Silicon Mac. See the [acceptance record](openwiki/verification/acceptance.md) for the tested scope and limitations.
-
-## Workspace Posture
-
-- [apps/volume-bridge/](apps/volume-bridge/) owns the Rust service, installer, Apple SDK adapter, and HAL driver.
-- [scripts/](scripts/) owns build, packaging, and release programs.
-- [packages/](packages/) is reserved for reusable workspace packages.
-- [Cargo.toml](Cargo.toml) owns shared Rust metadata and dependencies.
-- [package.json](package.json) and [package-lock.json](package-lock.json) own the pinned TypeScript toolchain.
-- [openwiki/](openwiki/quickstart.md) is the authoritative architecture, operations, and validation guide.
-
-## Usage
-
-### Installation
-
-#### Build from Source
-
-Follow the [OpenWiki build guide](openwiki/development/build-and-dependencies.md) with the repository-selected tools.
-
-#### Download Pre-built Packages
-
-Download the installation and removal packages from [GitHub Releases](https://github.com/acg-box/volume-bridge/releases). Follow the [installation guide](openwiki/workflows/installation-and-recovery.md) on the destination Mac.
 
 ### Configuration
 
@@ -72,6 +66,24 @@ Use the [build and test guide](openwiki/development/build-and-dependencies.md) f
 
 Start with the [OpenWiki quickstart](openwiki/quickstart.md), then follow the audio, device lifecycle, installation, and release pages. Detailed project documentation is maintained in OpenWiki.
 
+<a id="workspace-posture"></a>
+
+### Project Layout
+
+- [apps/volume-bridge/](apps/volume-bridge/) owns the Rust service, installer, Apple SDK adapter, and HAL driver.
+- [scripts/](scripts/) owns build, packaging, and release programs.
+- [packages/](packages/) is reserved for reusable workspace packages.
+- [Cargo.toml](Cargo.toml) owns shared Rust metadata and dependencies.
+- [package.json](package.json) and [package-lock.json](package-lock.json) own the pinned TypeScript toolchain.
+- [openwiki/](openwiki/quickstart.md) is the authoritative architecture, operations, and validation guide.
+
+<a id="appreciation"></a>
+<a id="additional-acknowledgements"></a>
+
+## Acknowledgements
+
+The HAL driver uses [libASPL](vendor/libaspl/). The [library license](vendor/libaspl/LICENSE) and Apple notices ship with the vendored sources.
+
 ## Support Me
 
 If you find this project helpful and would like to support its development, you can buy me a coffee!
@@ -91,22 +103,12 @@ Your support is greatly appreciated and motivates me to keep improving this proj
 
 Thank you for your support!
 
-## Appreciation
-
-We would like to extend our heartfelt gratitude to the following projects and contributors:
-
-- The Rust community for their continuous support and development of the Rust ecosystem.
-
-## Additional Acknowledgements
-
-- TODO
-
 ---
 
 <div align="right">
 
 ### License
 
-<sup>Licensed under [GPL-3.0-only](LICENSE).</sup>
+<sup>Licensed under [GPL-3.0-or-later](LICENSE).</sup>
 
 </div>

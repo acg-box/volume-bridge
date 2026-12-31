@@ -5,7 +5,7 @@ description: Repository-owned build and validation commands, tool selection, nat
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T14:42:27.973Z
+    at: 2026-12-31T18:14:56.251Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -13,15 +13,21 @@ sources:
     resource: repo://apps/volume-bridge/build.rs
   - id: openwiki-source-589635d050c1ba0499df0c29
     resource: repo://apps/volume-bridge/CMakeLists.txt
+  - id: openwiki-source-651d1fb6c9e49916a916ab51
+    resource: repo://Cargo.toml
   - id: openwiki-source-c8b1a2a9f2113ec43d4066da
     resource: repo://Makefile.toml
   - id: openwiki-source-5093b074f16e0b77479219b2
     resource: repo://package-lock.json
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-51d9de9b25d94d95ce636d7e
+    resource: repo://scripts/package.ts
   - id: openwiki-source-faabd6d6bc9acd8ff6590dc8
     resource: repo://vendor/libaspl/UPSTREAM.md
-generated: { by: "codex", at: "2026-12-31T14:42:27.973Z" }
+generated: { by: "codex", at: "2026-12-31T18:14:56.251Z" }
 ---
 
 # Build, tests, and dependencies
@@ -54,7 +60,7 @@ cargo make check
 | `cargo make build-package` | Build and invoke the credential-injected release signer. |
 
 Use [signed package releases](../operations/releases.md) for release credentials
-and the manual publication procedure.
+and the tag release procedure.
 
 ## Tools and native linkage
 
@@ -107,8 +113,10 @@ records their exact versions, registry URLs and integrity digests. Earlier depen
 [historical dependency record](https://github.com/acg-box/volume-bridge/blob/c8245e621c5e50ce92786d3dfc7ae7c78d66dcca/docs/dependencies.md).
 
 The package builder copies the project license, Rust dependency license files,
-and the three libASPL license notices into the installation payload. The project
-uses GPL-3.0-only; dependency notices retain their own terms.
+and the three libASPL license notices into the installation payload. VolumeBridge
+uses [GPL-3.0-or-later](../../README.md#license). The [Cargo workspace](../../Cargo.toml)
+and [npm manifest](../../package.json) declare the same grant. Each dependency
+keeps its own license terms.
 
 ## Template and documentation ownership
 

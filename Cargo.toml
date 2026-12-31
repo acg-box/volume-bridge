@@ -6,7 +6,7 @@ resolver = "3"
 authors     = ["acgxv <hi@acg.box>"]
 description = "Native macOS volume control through a HAL driver and headless service."
 edition     = "2024"
-license     = "GPL-3.0-only"
+license     = "GPL-3.0-or-later"
 repository  = "https://github.com/acg-box/volume-bridge"
 version     = "0.2.3"
 
