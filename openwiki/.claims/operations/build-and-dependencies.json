@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1f01207e3d3ec45d3d135cc5bf8f174c19bd3aac4b0b3d2ddea9e62cd217793a",
+  "pageVersion": "sha256:35989151ddeb4b84329bf1a4a707e6a50aa57592ce51b21806ffcbfe434bac3a",
   "claims": [
     {
-      "id": "claim_2b29154a8e5a413fb44ec37a14f1c207",
+      "id": "claim_30f6cddf3b234c998c8a4d14b6fc3158",
       "statement": "The check task builds the native targets, checks TypeScript, applies Clippy, Oxlint and vstyle fixes, formats the source, and runs native, Rust and Node tests.",
       "evidence": [
         {
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "id": "claim_c528a0b6d7024583aa29d5168e046806",
+      "id": "claim_7f3664e73fb6496ba245a0b05a7cae13",
       "statement": "The native build uses C++17 and a macOS 14 deployment target, compiles vendored libASPL, and produces the HAL module, static native adapter, and ring and volume tests.",
       "evidence": [
         {
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "claim_10db31ffacbb451a89300b6cfb399a93",
+      "id": "claim_801fdff205474a2c91707d30c1682cac",
       "statement": "The Rust build links the repository-built native adapter with the C++ runtime and the CoreAudio, CoreFoundation, Foundation, Security, and IOKit frameworks.",
       "evidence": [
         {
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "id": "claim_b1798dacfb4740e6a75423d06cbd6fde",
+      "id": "claim_effe5de3ae2c46e38e2444c0a5653829",
       "statement": "Package metadata selects Node 26.13.1 and npm 12.2.3 and restricts each direct development dependency to one minor series. The lockfile records the direct dependency from oxfmt to tinypool.",
       "evidence": [
         {
@@ -63,12 +63,12 @@
       ]
     },
     {
-      "id": "claim_7512db82dfe44b229a0201fe9e51cef2",
+      "id": "claim_4174d1d77888498f9af4498d8f8d2d06",
       "statement": "The development Mac runs the repository check and build tasks before release.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L6-L8",
-          "version": "repo-lines-v1:sha256:32dd1606fef3675f639fb613fc9df940a03f94fd07a203dd3ba2cd1809698b67:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA0MDU5MzRjZGY0YzhlNmRiM2Y4YjcwMzQ5ZWRhMjJhNmM2YTQ5NzhkODc4NzM5M2ExMzgzZjdiNDdiZGJkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQwZWU5NzkzZTI0N2EzY2RlNTQwODQyMzYyZDcwMTk4YjZjZjFlNjA3MmEyNjI0MWI1M2M2YzAzNGE3OGVhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgyZDMzOTEwOTNlODhhOTgxYmM1ZDA5Y2ZhMzhiMDYzMzMzYjNmNDkzODc2MmM1Y2E0MGU3YjkzMjJkMjQ4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZlNTQ0M2YwYjU1YWYzMTUwYjA0NWIzOWNkNjMzZjhlZmE1YTczMjViMzYzYzA3NTFiZmE3NTBkMTg3MWRkMyJ9"
+          "version": "repo-lines-v1:sha256:af08b826c068cc5308f24e5beee92d7a09134b649a315b2e128053741e8bf7e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGExMzVjY2YwZjkyYTJlNTc4ZTlmOGI3MmU5NWNhZDc1NTk5Y2Y4ZjdhYTg5OWEyMTIyNDRjYWQyNzhiNGJlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYyYjE4ODEwYmI0NjY4YmQ5NzY4MzFkZDc1MjZhNDIxOTI3Y2FjZGQ5NjI2YjEzMzI5YmZmNTdjM2MxNTI3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQyZmEwYTg1YjJiOTc1ZjZiNDI0ZDM4NDU5YmE0MzU5MTVkNTBiZjNjMmI4YjU0MGFiNmQ1ZmUzNWUxYjIwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZlYTc4YzdiNTExZDQ0MWQ4OWQ1MDAyYTFmNmY0NDk5ZmRjZTA4ZGU3NGFjOTg1M2MzODQyZTk3NmIzNmY0MiJ9"
         },
         {
           "resource": "repo://Makefile.toml#L9-L11",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "id": "claim_685a4649bd3f496da90d1f62c9fc580f",
+      "id": "claim_cf12bd8904eb4ca3a619e0192afbae23",
       "statement": "libASPL is vendored at revision 633e0f70203edd87d320fc5a3cae901e1363aac5 with documented compatibility edits and preserved upstream license notices.",
       "evidence": [
         {
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "id": "claim_8392d5b3752245ffba8ae792925aa840",
+      "id": "claim_cbd1bee45c194d8d84593f35e6686f87",
       "statement": "The check-deps task runs cargo-machete, cargo-deny and the npm lockfile audit separately from the local check task.",
       "evidence": [
         {
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "id": "claim_9cc2e84e723a42a9a150a28f33e09d77",
+      "id": "claim_ea093b9ca97c4fa6ba74019a6fce2475",
       "statement": "VolumeBridge declares GPL-3.0-or-later in the workspace, npm package and README. The package builder includes the project license and separate Rust dependency and libASPL notices.",
       "evidence": [
         {
@@ -129,6 +129,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T19:34:26.132Z"
+    "at": "2027-01-01T06:25:49.728Z"
   }
 }

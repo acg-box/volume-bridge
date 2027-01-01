@@ -4,8 +4,8 @@ title: Audio path and native volume control
 description: How the HAL output applies native volume and mute controls, transfers PCM to the physical display, and limits queue growth.
 tags: [audio, core-audio, hal, volume, shared-memory]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-28T15:22:04.648Z
+  - by: openwiki/0.11.0
+    at: 2027-01-01T06:25:49.728Z
 sources:
   - id: openwiki-source-349ac7cf64b4e7ebc4729582
     resource: repo://apps/volume-bridge/driver/Driver.cpp
@@ -17,7 +17,7 @@ sources:
     resource: repo://apps/volume-bridge/native/Service.mm
   - id: openwiki-source-e7f8f050fe08414f61265f79
     resource: repo://apps/volume-bridge/tests/native/volume.cpp
-generated: { by: "codex", at: "2026-11-28T15:22:04.648Z" }
+generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
 ---
 
 # Audio path and native volume control
@@ -122,5 +122,5 @@ measure underruns, dropped frames, and queue resynchronizations.
 - [Ring ordering and capacity tests](../../apps/volume-bridge/tests/native/ring.cpp)
 - [Volume curve tests](../../apps/volume-bridge/tests/native/volume.cpp)
 
-Use the [acceptance record](../verification/acceptance.md) to distinguish these
+Use the [acceptance record](../testing/acceptance.md) to distinguish these
 code guarantees from observations on the tested Mac and display.

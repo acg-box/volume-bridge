@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:dee4aceed729c2a2dc77b0e5cc1874a44c4d9500cf4129fe316d932983ac20b4",
+  "pageVersion": "sha256:8cda112773ce1eda6e679259583d8760337aa3cbfeaa6cb7722e8e989b4ba653",
   "claims": [
     {
-      "id": "claim_90b42be769d8462f8d867de4c86a1eac",
+      "id": "claim_81fc653648f9473aafbdc5018c69e99f",
       "statement": "Native ring tests cover full-ring drop accounting, wraparound, partial reads that preserve the output tail, empty reads, and ordered concurrent transfer.",
       "evidence": [
         {
-          "resource": "repo://apps/volume-bridge/tests/native/ring.cpp",
-          "version": "repo-file-v1:sha256:da166a0cc5a7692e0d302b754c91d415a0bf4bafc287c5ce6b86d25e17085220"
+          "resource": "repo://apps/volume-bridge/tests/native/ring.cpp#L7-L44",
+          "version": "repo-lines-v1:sha256:381c07dce0c9b8c507507f03368fab1b50d732e6fbaa5a376cf9fc9af144a7a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODUzNDFkMmExYzg4YzQ5NzEwYWZhOWMyZTdiZWE4OTdjMzk1ZTRkYWQ2YzZhNzkwMmEwNGYxMDJkZWQ1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA0N2VkM2ZhOGQ4ZmZhYWI5MThkYTJhZjYzMTkwMTU1MmFmMjk5MGQ4MWI2NzY4YTlhYTA2MDlkNTc5MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMTFiYzg2ZWY0ZDNlMWQ2YjI2MmY0YTA2NmI2ZGEwODdiNDZmYWQ2Zjc4ODI4MDFiMDkwY2Y0ZDA5MmNhYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NWY2NTExZjg0OTI1NGI5NzQ4ZWQ3MGRmMzVjNTQ1YTJkYjlhNTRmYWYwNGU4ODQ2NzQyOGQ5OGE2MTI0M2IifQ"
         }
       ]
     },
     {
-      "id": "claim_b1317f0b75fb4d229b1c890f34b88f0d",
+      "id": "claim_0afee77ba89846919d8f44e2186c8034",
       "statement": "Calibration tests require mute and low software volume before hardware maximum, preserve an already calibrated update's volume, and prevent unmute after a hardware error.",
       "evidence": [
         {
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "claim_86591aa52a2c495b9120233983fb9805",
+      "id": "claim_11de5cd369b144a18ddbc3ff41528620",
       "statement": "The receipt compatibility test accepts the original prototype receipt format.",
       "evidence": [
         {
@@ -33,17 +33,21 @@
       ]
     },
     {
-      "id": "claim_4c142db1a15f4b9cae2c14b09e3e3962",
+      "id": "claim_427057f0866b4ec1bddcc8c6fccbd302",
       "statement": "Release contract tests reject ambiguous versions, altered or extra assets, invalid submission IDs, mismatched source identity, lightweight and nested tags, and invalid ancestry. They exercise a publisher dry-run without network tools.",
       "evidence": [
         {
-          "resource": "repo://scripts/release/contract.test.ts",
-          "version": "repo-file-v1:sha256:4ce5b7af1308c2bdf4e082ce8b8627502ea8c96717cc61f4e1e01276c30f9328"
+          "resource": "repo://scripts/release/contract.test.ts#L154-L198",
+          "version": "repo-lines-v1:sha256:cc1969c717526092d95033cf4a23a095dffef51a68d4611148fe2c240dfbd595:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYzdjY2FkZDgxZjA0OWFlNzM4YjUwZDEzOGU3MmQzOTdhM2JkMzYyZjRmYmI3OGFiNDQ2MzQwOGQzNzc4YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YjlhYmYwYmEyZTFiOTFjN2Q4N2EyODM2NDE3MTU1NzU2NjIyYjBlZjljYzEzNmFlYTY4NWU3NGIzYjE4MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMWVhMTVhMGY3YjFkNzc0MWMwOTJkZTgwMmQzOWZkYTQ0MzRlY2YwNWY5NDM1OGM2ZjM2OWNhOTExNmUyMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNDU5MDdhZDIxNTEzMTI5ZTQ3NmEzOTEzOWRiNWE5NDFiZWJjMDcxNDE5N2EyOTA4MzhmNjY1OGNjYjc3YmYifQ"
+        },
+        {
+          "resource": "repo://scripts/release/contract.test.ts#L50-L127",
+          "version": "repo-lines-v1:sha256:9c91233729b673d89cb6e95113bd877c5f5858bfc547e5c2df9defe40f9e7bb4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYmI2MzJjZDUxOWM3ZWJiOWVhNzQwMzBiZDg1YmQxM2NlMmFhNDYwOGVkZjFmMGVjZjA0MjM1MGNjYWEyNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YjlhYmYwYmEyZTFiOTFjN2Q4N2EyODM2NDE3MTU1NzU2NjIyYjBlZjljYzEzNmFlYTY4NWU3NGIzYjE4MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYTIyN2EzZWIwMGY1NWVjZjAyZjAyZGNlMDQ3ZWZiMTIzZTZjMWQ3ZDkyNTE0MTgwYzZiNGMyOTQ2MWY3ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNDU5MDdhZDIxNTEzMTI5ZTQ3NmEzOTEzOWRiNWE5NDFiZWJjMDcxNDE5N2EyOTA4MzhmNjY1OGNjYjc3YmYifQ"
         }
       ]
     },
     {
-      "id": "claim_5d142ae4b7e2478bbefbb27757a6bfed",
+      "id": "claim_5e0f81f54d66403d9316036c94825b96",
       "statement": "The publisher regression test accepts temporary draft URLs and canonical public URLs while rejecting public draft URLs, incomplete upload state, incorrect digests, and tampered bytes.",
       "evidence": [
         {
@@ -53,7 +57,7 @@
       ]
     },
     {
-      "id": "claim_786cb66f73254ad6bf6ed6306c2aa545",
+      "id": "claim_08993ca7422d40978afbd823a1d0a293",
       "statement": "The display identity and saved output tests cover port changes and reject unrelated, malformed, or ambiguous matches.",
       "evidence": [
         {
@@ -67,7 +71,7 @@
       ]
     },
     {
-      "id": "claim_fb879e2e0a0745cc82e1d8042d1afa51",
+      "id": "claim_20f8f8a02a9c4af8b492a29bb579f8e7",
       "statement": "Native volume tests require -60 dB at the first keyboard step, a rise of exactly 4 dB at each following step and unity gain at step 16.",
       "evidence": [
         {
@@ -77,7 +81,7 @@
       ]
     },
     {
-      "id": "claim_b45c85aca5d34456aacee76432c1e089",
+      "id": "claim_23e3de38fefb40c18e3efbc6092615ac",
       "statement": "Offline tests cover route retries after a stopped renderer and the creation and retirement of a private installer transaction in temporary storage.",
       "evidence": [
         {
@@ -92,7 +96,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-28T15:22:04.648Z"
+    "by": "openwiki/0.11.0",
+    "at": "2027-01-01T06:25:49.728Z"
   }
 }

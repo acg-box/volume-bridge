@@ -5,7 +5,7 @@ description: Publish a signed and notarized package from the tagged checkout on 
 tags: [release, github-actions, signing, notarization, packaging]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T16:51:43.547Z
+    at: 2027-01-01T06:25:49.728Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://scripts/release/sign.ts
   - id: openwiki-source-58698e61f4d6301a548ead2f
     resource: repo://scripts/release/source.ts
-generated: { by: "codex", at: "2026-12-31T16:51:43.547Z" }
+generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
 ---
 
 # Signed package releases
@@ -156,6 +156,6 @@ pending submission. Local recovery verification does not establish publication.
 
 If publication is uncertain, inspect the exact release ID and assets before
 another write. Do not replace public assets, move a tag, bypass notarization, or
-manually publish a failed draft. See [acceptance](../verification/acceptance.md)
+manually publish a failed draft. See [acceptance](../testing/acceptance.md)
 for the recorded runs and [installation and recovery](../workflows/installation-and-recovery.md)
 for recovery on a destination Mac.

@@ -16,14 +16,14 @@ Native macOS volume control for a fixed-volume LG display, with a HAL driver and
 
 <a id="status"></a>
 
-This prototype targets one LG ULTRAGEAR+ connected by USB-C to an Apple Silicon Mac. See the [acceptance record](openwiki/verification/acceptance.md) for the tested scope and limitations.
+This prototype targets one LG ULTRAGEAR+ connected by USB-C to an Apple Silicon Mac. See the [acceptance record](openwiki/testing/acceptance.md) for the tested scope and limitations.
 
 <a id="usage"></a>
 <a id="installation"></a>
 
 ### Build from Source
 
-Follow the [OpenWiki build guide](openwiki/development/build-and-dependencies.md) with the repository-selected tools.
+Follow the [OpenWiki build guide](openwiki/operations/build-and-dependencies.md) with the repository-selected tools.
 
 ### Download Pre-built Packages
 
@@ -60,7 +60,7 @@ Use `cargo make lint` to apply automatic fixes and `cargo make fmt` to format th
 Run `cargo make check-deps` to check Rust dependencies with `cargo-machete` and
 `cargo-deny` and to audit the npm lockfile without running install scripts.
 
-Use the [build and test guide](openwiki/development/build-and-dependencies.md) for repository commands and dependencies. Follow the [release procedure](openwiki/operations/releases.md) to sign, notarize, and publish packages from a Mac.
+Use the [build and test guide](openwiki/operations/build-and-dependencies.md) for repository commands and dependencies. Follow the [release procedure](openwiki/operations/releases.md) to sign, notarize, and publish packages from a Mac.
 
 ### Architecture
 
