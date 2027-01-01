@@ -5,7 +5,7 @@ description: Repository-owned build and validation commands, tool selection, nat
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:25:49.728Z
+    at: 2027-01-01T09:02:45.203Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
