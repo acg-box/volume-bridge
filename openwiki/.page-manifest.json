@@ -2,53 +2,53 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture/audio-and-control.md": {
-      "gitHead": "a2441822b7301d2c98e64aa1832dde2d6aa47d84",
-      "sourceFingerprint": "sha256:c6abef93aa38f0d0c64e08fa259f7e06049abb8fac494730f68a875d2c635a00",
-      "pageVersion": "sha256:b1b7f81002ea0cad9bc117b823b2b5d2b2db9c75a7b9d0bd9b20873ac6b8161b",
+      "pageVersion": "sha256:c2d1b78ef2efc93c782064a5999535c9f08c8682d6eb66902255de12f60b0679",
       "completedBy": "codex",
-      "completedRunId": "d10e5d8f-e1b6-4ede-8b9f-cdf3468aa782"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     },
     "/openwiki/architecture/device-lifecycle.md": {
-      "gitHead": "a2441822b7301d2c98e64aa1832dde2d6aa47d84",
-      "sourceFingerprint": "sha256:c6abef93aa38f0d0c64e08fa259f7e06049abb8fac494730f68a875d2c635a00",
-      "pageVersion": "sha256:88d4f287826d4b670dd5aaebc26ad4005d1a8e39c87441dad7290ba62af37561",
+      "pageVersion": "sha256:39990e6a974f4374d868d3e71248782566c8145784b38abce7b4c7f665ae4d33",
       "completedBy": "codex",
-      "completedRunId": "d10e5d8f-e1b6-4ede-8b9f-cdf3468aa782"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     },
-    "/openwiki/development/build-and-dependencies.md": {
-      "pageVersion": "sha256:1f01207e3d3ec45d3d135cc5bf8f174c19bd3aac4b0b3d2ddea9e62cd217793a",
+    "/openwiki/operations/build-and-dependencies.md": {
+      "pageVersion": "sha256:35989151ddeb4b84329bf1a4a707e6a50aa57592ce51b21806ffcbfe434bac3a",
       "completedBy": "codex",
-      "completedRunId": "87276cb8-b2d2-4ceb-b098-37e12901721c",
-      "gitHead": "29a9200e82f52081b548c29961e4ec9b28bcc165",
-      "sourceFingerprint": "sha256:6626c86dca0f7145562457b4fa648c8bc61aae3422a158243f1ec5f41227298f"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     },
     "/openwiki/operations/releases.md": {
-      "gitHead": "bb3b61a4041f8f194e78657e876d7f758367eb2c",
-      "sourceFingerprint": "sha256:2005b33c0dca19010c20f170a35807d0c1013694538683577ba788fe02068474",
-      "pageVersion": "sha256:1342ef2f8afd6ac74f7f119400a39a563e4f60e6f5809f1dd0b0394d5c168ffe",
+      "pageVersion": "sha256:6e8c761627fc339690d4cc9f8de5b5d2c4e16bb1cc7427ccd5e57843c0dd055a",
       "completedBy": "codex",
-      "completedRunId": "7c2c2c2e-233b-4acf-8d93-ab6837dc0a8f"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     },
     "/openwiki/quickstart.md": {
-      "gitHead": "9f5b166536761a2d14f64b2ee76eb76679e8759f",
-      "sourceFingerprint": "sha256:09c48115a2e5241d50d5617adf1a348b9ea1dae38569d5e550082281ff15bd04",
-      "pageVersion": "sha256:76791eaf7ed2d0e4c4f2acb282fca68c7ba3510ae4d2c8fc758fe902251e9029",
+      "pageVersion": "sha256:b946971e4d6b41abef863533e02d46801262fa4d5dc716194fbeea5fb19978cb",
       "completedBy": "codex",
-      "completedRunId": "21db4ab1-6385-49c1-b260-092e056242b5"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     },
-    "/openwiki/verification/acceptance.md": {
-      "gitHead": "a2441822b7301d2c98e64aa1832dde2d6aa47d84",
-      "sourceFingerprint": "sha256:c6abef93aa38f0d0c64e08fa259f7e06049abb8fac494730f68a875d2c635a00",
-      "pageVersion": "sha256:dee4aceed729c2a2dc77b0e5cc1874a44c4d9500cf4129fe316d932983ac20b4",
+    "/openwiki/testing/acceptance.md": {
+      "pageVersion": "sha256:8cda112773ce1eda6e679259583d8760337aa3cbfeaa6cb7722e8e989b4ba653",
       "completedBy": "codex",
-      "completedRunId": "d10e5d8f-e1b6-4ede-8b9f-cdf3468aa782"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     },
     "/openwiki/workflows/installation-and-recovery.md": {
-      "gitHead": "daeaaf8d8825e886b4b019a1dbd499ee576338b6",
-      "sourceFingerprint": "sha256:5f93a2d79d37336c80f4eb7314920194fd3574d431eb46374607a5463627156f",
-      "pageVersion": "sha256:0eae12b301594e0cd2c11300f10c7773f87793ea7375c49e5107130b2fb038f1",
+      "pageVersion": "sha256:51b27a54ce4c3664aaf890ddbea9f80c66ae4a038f6e0142157cae470c1450d0",
       "completedBy": "codex",
-      "completedRunId": "607b3fda-9a7a-4525-a2fd-c0544d1a94d4"
+      "completedRunId": "0d9e524c-dc09-42a2-b8a9-e97160236936",
+      "gitHead": "c44036306bd230674df15f81a2d18135331c785c",
+      "sourceFingerprint": "sha256:c603709c298d0b6db2e2ffeeea323e4aa6f1233df96775bf2a31906314194988"
     }
   }
 }

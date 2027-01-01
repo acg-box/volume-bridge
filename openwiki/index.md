@@ -11,5 +11,6 @@ okf_version: "0.3"
 - [architecture](architecture/)
 - [development](development/)
 - [operations](operations/)
+- [testing](testing/)
 - [verification](verification/)
 - [workflows](workflows/)

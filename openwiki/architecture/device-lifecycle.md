@@ -4,8 +4,8 @@ title: Device routing, reconnects, and sleep
 description: Rust routing decisions, authenticated XPC attachment, output switching, and recovery after service restarts or sleep.
 tags: [routing, xpc, sleep, wake, lifecycle]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-28T15:22:04.648Z
+  - by: openwiki/0.11.0
+    at: 2027-01-01T06:25:49.728Z
 sources:
   - id: openwiki-source-349ac7cf64b4e7ebc4729582
     resource: repo://apps/volume-bridge/driver/Driver.cpp
@@ -17,7 +17,7 @@ sources:
     resource: repo://apps/volume-bridge/src/main.rs
   - id: openwiki-source-a2038a92fe0c7f97a6aab8d9
     resource: repo://apps/volume-bridge/src/route.rs
-generated: { by: "codex", at: "2026-11-28T15:22:04.648Z" }
+generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
 ---
 
 # Device routing, reconnects, and sleep
@@ -118,7 +118,7 @@ public documentation.
 The [route tests](../../apps/volume-bridge/src/route.rs) exercise the predicate for
 selection changes, absent inputs, and sleep. They do not simulate an actual
 hardware wake or prove long-running audio quality. See the
-[acceptance record](../verification/acceptance.md) for observed switching,
+[acceptance record](../testing/acceptance.md) for observed switching,
 reconnect, and sleep/wake results, and
 [installation and recovery](../workflows/installation-and-recovery.md) for service
 replacement and saved settings.

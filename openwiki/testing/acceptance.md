@@ -4,8 +4,8 @@ title: Validation evidence and acceptance limits
 description: Dated local and CI evidence, the distinction between source tests and hardware acceptance, and the remaining prototype limits.
 tags: [validation, acceptance, audio, packaging, provenance]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-28T15:22:04.648Z
+  - by: openwiki/0.11.0
+    at: 2027-01-01T06:25:49.728Z
 sources:
   - id: openwiki-source-1bef25bc2e131823dd1d9d12
     resource: repo://apps/volume-bridge/src/display.rs
@@ -25,7 +25,7 @@ sources:
     resource: repo://scripts/release/contract.test.ts
   - id: openwiki-source-02f15f3b05f2f30c315723ef
     resource: repo://scripts/release/publish.test.ts
-generated: { by: "codex", at: "2026-11-28T15:22:04.648Z" }
+generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
 ---
 
 # Validation evidence and acceptance limits
@@ -58,7 +58,7 @@ At the draft-URL correction, `cargo make check` passed seven Rust tests, two nat
 tests, eight Node tests, type checking, and lint. The
 [PR check at c8245e6](https://github.com/acg-box/volume-bridge/actions/runs/38860839467)
 also passed. These checks do not exercise actual acoustic output or a physical
-sleep transition. See [build and dependencies](../development/build-and-dependencies.md).
+sleep transition. See [build and dependencies](../operations/build-and-dependencies.md).
 
 ## Native controls and hardware scope
 

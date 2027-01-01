@@ -5,7 +5,7 @@ description: Install and remove the native packages, understand hardware-volume 
 tags: [installation, calibration, recovery, uninstall, privileges]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T18:15:29.947Z
+    at: 2027-01-01T06:25:49.728Z
 sources:
   - id: openwiki-source-81bffa88a98604584a809277
     resource: repo://apps/volume-bridge/native/MonitorVolume.mm
@@ -25,7 +25,7 @@ sources:
     resource: repo://apps/volume-bridge/tests/native/volume.cpp
   - id: openwiki-source-51d9de9b25d94d95ce636d7e
     resource: repo://scripts/package.ts
-generated: { by: "codex", at: "2026-12-31T18:15:29.947Z" }
+generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
 ---
 
 # Installation, calibration, and removal
@@ -38,7 +38,7 @@ administrator authorization and installs on the startup disk.
 
 The package target is Apple Silicon with macOS 14 or later. Actual hardware
 acceptance is narrower: one Mac and LG ULTRAGEAR+ USB-C setup, as recorded in
-[acceptance](../verification/acceptance.md). The installer requires exactly one
+[acceptance](../testing/acceptance.md). The installer requires exactly one
 supported stereo LG endpoint.
 
 ## Destination requirements and privilege boundary
@@ -72,7 +72,7 @@ device number obtained from another process.
 | `/Library/Application Support/VolumeBridge Transaction/` | Protected backup and journal while an operation is incomplete. |
 
 Open `VolumeBridge.txt` in the licenses directory for the project license.
-The installer replaces the directory on update. See the [license inventory](../development/build-and-dependencies.md#dependency-ownership-and-licenses) for third-party notices.
+The installer replaces the directory on update. See the [license inventory](../operations/build-and-dependencies.md#dependency-ownership-and-licenses) for third-party notices.
 
 The receipt uses format version 1 and remains readable from the original
 prototype. JSON updates are written to a temporary file, flushed, and renamed.
@@ -155,5 +155,5 @@ removed. The package still uses the normal administrator and desktop-session
 requirements.
 
 See [signed package releases](../operations/releases.md) for distribution trust
-and [acceptance](../verification/acceptance.md) for the actual update, removal,
+and [acceptance](../testing/acceptance.md) for the actual update, removal,
 fresh-install, and rollback evidence.

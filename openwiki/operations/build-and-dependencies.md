@@ -5,7 +5,7 @@ description: Repository-owned build and validation commands, tool selection, nat
 tags: [build, testing, dependencies, rust, typescript, provenance]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T19:34:26.132Z
+    at: 2027-01-01T06:25:49.728Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -27,7 +27,7 @@ sources:
     resource: repo://scripts/package.ts
   - id: openwiki-source-faabd6d6bc9acd8ff6590dc8
     resource: repo://vendor/libaspl/UPSTREAM.md
-generated: { by: "codex", at: "2026-12-31T19:34:26.132Z" }
+generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
 ---
 
 # Build, tests, and dependencies
@@ -58,7 +58,7 @@ cargo make check
 | `cargo make build-package-local` | Build local test packages with an explicitly selected code-signing identity. |
 | `cargo make build-package` | Build and invoke the credential-injected release signer. |
 
-Use [signed package releases](../operations/releases.md) for release credentials
+Use [signed package releases](releases.md) for release credentials
 and the tag release procedure.
 
 ## Tools and native linkage
@@ -131,5 +131,5 @@ README files provide entry points. Use the OpenWiki page lifecycle to update
 pages and source Claims; do not edit its generated indexes or metadata directly.
 Do not maintain a second `docs/` tree.
 
-See [acceptance](../verification/acceptance.md) for the distinction between tests,
+See [acceptance](../testing/acceptance.md) for the distinction between tests,
 package operations, hardware observations, and public release verification.
