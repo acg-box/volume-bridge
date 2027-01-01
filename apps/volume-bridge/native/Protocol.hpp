@@ -5,8 +5,8 @@
 #include <cstring>
 
 namespace bridge {
-constexpr const char* ServiceName = "com.acgbox.volumebridge.service";
-constexpr const char* DeviceUID = "com.acgbox.volumebridge.lg-output.v1";
+constexpr const char* ServiceName = "box.acg.volumebridge.service";
+constexpr const char* DeviceUID = "box.acg.volumebridge.lg-output.v1";
 constexpr uint64_t Magic = 0x44414252494e4731ULL;
 constexpr uint64_t Version = 2;
 constexpr uint32_t Rate = 48000;

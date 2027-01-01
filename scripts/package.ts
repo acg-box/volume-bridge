@@ -141,11 +141,11 @@ function buildPackage(remove: boolean): string {
   mkdirSync(resources, { recursive: true });
   cpSync(binary, `${payload}/volume-bridge`);
   chmodSync(`${payload}/volume-bridge`, 0o755);
-  sign(`${payload}/volume-bridge`, 'com.acgbox.volumebridge.service');
+  sign(`${payload}/volume-bridge`, 'box.acg.volumebridge.service');
   if (!remove) {
     cpSync(driver, `${payload}/VolumeBridge.driver`, { recursive: true });
     run('/bin/chmod', ['-R', 'a+rX,go-w', `${payload}/VolumeBridge.driver`]);
-    sign(`${payload}/VolumeBridge.driver`, 'com.acgbox.volumebridge.driver');
+    sign(`${payload}/VolumeBridge.driver`, 'box.acg.volumebridge.driver');
     const licenses = resolve(payload, 'licenses');
     mkdirSync(licenses);
     cpSync(resolve(root, 'LICENSE'), `${licenses}/VolumeBridge.txt`);
@@ -166,7 +166,7 @@ function buildPackage(remove: boolean): string {
     writeFileSync(`${resources}/${document}.html`, template.replaceAll('{{VERSION}}', version));
   }
   const component = `${action}.pkg`;
-  const identifier = `com.acgbox.volumebridge.${action}`;
+  const identifier = `box.acg.volumebridge.${action}`;
   run('/usr/bin/pkgbuild', [
     '--nopayload',
     '--scripts',
@@ -182,7 +182,7 @@ function buildPackage(remove: boolean): string {
   const distribution = `<?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
   <title>${name} ${version}</title>
-  <organization>com.acgbox</organization>
+  <organization>box.acg</organization>
   <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
   <options customize="never" require-scripts="true" hostArchitectures="arm64"/>
   <volume-check><allowed-os-versions><os-version min="14.0"/></allowed-os-versions></volume-check>

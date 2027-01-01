@@ -52,7 +52,7 @@ class Handler final : public aspl::ControlRequestHandler,
   OSStatus OnInitialize() override {
     if (!ring_) return kAudioHardwareUnspecifiedError;
     volume_->restore();
-    queue_ = dispatch_queue_create("com.acgbox.volumebridge.driver.ipc", DISPATCH_QUEUE_SERIAL);
+    queue_ = dispatch_queue_create("box.acg.volumebridge.driver.ipc", DISPATCH_QUEUE_SERIAL);
     memory_ = xpc_shmem_create(ring_, sizeof(bridge::Ring));
     token_ = mach_absolute_time();
     timer_ = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, queue_);
@@ -127,7 +127,7 @@ std::shared_ptr<aspl::Driver> createDriver() {
   params.Name = "LG ULTRAGEAR+ · VolumeBridge";
   params.Manufacturer = "acg-box";
   params.DeviceUID = bridge::DeviceUID;
-  params.ModelUID = "com.acgbox.volumebridge.stereo48";
+  params.ModelUID = "box.acg.volumebridge.stereo48";
   params.SampleRate = bridge::Rate;
   params.ChannelCount = bridge::Channels;
   params.Latency = bridge::Prefill;

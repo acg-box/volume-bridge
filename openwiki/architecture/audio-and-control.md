@@ -5,7 +5,7 @@ description: How the HAL output applies native volume and mute controls, transfe
 tags: [audio, core-audio, hal, volume, shared-memory]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:25:49.728Z
+    at: 2027-01-01T16:31:53.390Z
 sources:
   - id: openwiki-source-349ac7cf64b4e7ebc4729582
     resource: repo://apps/volume-bridge/driver/Driver.cpp

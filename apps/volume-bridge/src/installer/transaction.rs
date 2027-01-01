@@ -6,12 +6,18 @@ use std::{
 };
 
 use crate::installer::{
-	DRIVER, LAUNCH_FILE, PROXY_UID, ROOT, Result, TRANSACTION, host,
+	DRIVER, LAUNCH_FILE, LEGACY_LAUNCH_FILE, LEGACY_PROXY_UID, PROXY_UID, ROOT, Result,
+	TRANSACTION, host,
 	model::{self, Snapshot},
 };
 
-const OWNED: [(&str, &str); 3] =
-	[(ROOT, "runtime"), (DRIVER, "driver"), (LAUNCH_FILE, "launch.plist")];
+// The old installer stored the previous service as launch.plist in v1 journals.
+const OWNED: [(&str, &str); 4] = [
+	(ROOT, "runtime"),
+	(DRIVER, "driver"),
+	(LEGACY_LAUNCH_FILE, "launch.plist"),
+	(LAUNCH_FILE, "service.plist"),
+];
 const MARKER: &str = "VolumeBridge installation transaction v1";
 
 pub(super) fn begin(snapshot: &Snapshot) -> Result<()> {
@@ -55,11 +61,11 @@ pub(super) fn finish() -> Result<()> {
 pub(super) fn restore_audio(snapshot: &Snapshot) -> Result<()> {
 	let devices = host::devices()?;
 
-	if let Some(previous) = snapshot.devices.iter().find(|device| device.uid == PROXY_UID)
-		&& devices.iter().any(|device| device.uid == PROXY_UID)
+	if let Some(previous) = model::proxy(&snapshot.devices)
+		&& devices.iter().any(|device| device.uid == previous.uid)
 	{
-		host::volume(previous.volume)?;
-		host::mute(previous.mute != 0)?;
+		host::volume(&previous.uid, previous.volume)?;
+		host::mute(&previous.uid, previous.mute != 0)?;
 	}
 	if let Some(previous) = snapshot.devices.iter().find(|device| device.default)
 		&& let Some(current) = model::saved_output(&devices, &previous.uid)
@@ -77,12 +83,9 @@ pub(super) fn restore_audio(snapshot: &Snapshot) -> Result<()> {
 
 pub(super) fn rollback(snapshot: &Snapshot) -> Result<()> {
 	// Restore hardware before a physical output can receive unattenuated audio.
-	if host::devices()?.iter().any(|device| device.uid == PROXY_UID) {
-		host::mute(true)?;
-	}
-
+	host::mute_existing_proxy()?;
 	host::hardware(&snapshot.target_uid, Some(snapshot.hardware))?;
-	host::stop_service()?;
+	host::stop_services()?;
 
 	for (path, backup) in OWNED {
 		host::remove(Path::new(path))?;
@@ -94,14 +97,20 @@ pub(super) fn rollback(snapshot: &Snapshot) -> Result<()> {
 		}
 	}
 
-	if Path::new(LAUNCH_FILE).exists() {
-		host::run("/bin/launchctl", &["bootstrap", "system", LAUNCH_FILE])?;
+	let restored = [(LAUNCH_FILE, PROXY_UID), (LEGACY_LAUNCH_FILE, LEGACY_PROXY_UID)]
+		.into_iter()
+		.find(|(path, _)| Path::new(path).exists());
+
+	if let Some((path, _)) = restored {
+		host::run("/bin/launchctl", &["bootstrap", "system", path])?;
 	}
 
 	host::restart_audio()?;
 
-	if Path::new(LAUNCH_FILE).exists() && Path::new(DRIVER).exists() {
-		host::wait_for_proxy()?;
+	if let Some((_, uid)) = restored
+		&& Path::new(DRIVER).exists()
+	{
+		host::wait_for_proxy(uid)?;
 	} else {
 		thread::sleep(Duration::from_secs(2));
 	}

@@ -5,7 +5,7 @@ description: Install and remove the native packages, understand hardware-volume 
 tags: [installation, calibration, recovery, uninstall, privileges]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:25:49.728Z
+    at: 2027-01-01T16:31:53.390Z
 sources:
   - id: openwiki-source-81bffa88a98604584a809277
     resource: repo://apps/volume-bridge/native/MonitorVolume.mm
@@ -25,7 +25,7 @@ sources:
     resource: repo://apps/volume-bridge/tests/native/volume.cpp
   - id: openwiki-source-51d9de9b25d94d95ce636d7e
     resource: repo://scripts/package.ts
-generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
+generated: { by: "codex", at: "2027-01-01T16:31:53.390Z" }
 ---
 
 # Installation, calibration, and removal
@@ -67,7 +67,7 @@ device number obtained from another process.
 | `/Library/Application Support/VolumeBridge/install-state.json` | Original user, display UID, output routes, and hardware-volume receipt. |
 | `/Library/Application Support/VolumeBridge/licenses/` | Project and dependency notices. |
 | `/Library/Audio/Plug-Ins/HAL/VolumeBridge.driver` | Native HAL output plugin. |
-| `/Library/LaunchDaemons/com.acgbox.volumebridge.service.plist` | System Mach service and user-owned daemon process. |
+| `/Library/LaunchDaemons/box.acg.volumebridge.service.plist` | System Mach service and user-owned daemon process. |
 | `/Library/Logs/VolumeBridge/service.log` | Service output and error log. |
 | `/Library/Application Support/VolumeBridge Transaction/` | Protected backup and journal while an operation is incomplete. |
 
@@ -77,6 +77,15 @@ The installer replaces the directory on update. See the [license inventory](../o
 The receipt uses format version 1 and remains readable from the original
 prototype. JSON updates are written to a temporary file, flushed, and renamed.
 Keep personal receipt fields and raw device listings outside public source control.
+
+## Upgrades from the previous identifiers
+
+The installer backs up the previous launch configuration and stops the old
+service before it starts `box.acg.volumebridge.service`. The new driver uses
+`box.acg.volumebridge.driver`. The installer maps selections of the previous
+proxy to `box.acg.volumebridge.lg-output.v1` and applies the calibration rules
+below. Rollback restores the service and proxy that match the backup. Use the
+new removal package for either installation.
 
 ## Preflight and safe calibration
 
