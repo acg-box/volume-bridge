@@ -5,7 +5,7 @@ description: Choose the installation, architecture, development, release, or val
 tags: [quickstart, navigation, macos, volume]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:25:49.728Z
+    at: 2027-01-01T16:31:53.390Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md

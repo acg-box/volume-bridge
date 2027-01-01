@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c2d1b78ef2efc93c782064a5999535c9f08c8682d6eb66902255de12f60b0679",
+  "pageVersion": "sha256:b3604c291d2e9e091f0656cb82da9b2c6ce757da2f8fba1a5c73131a85ae1c3f",
   "claims": [
     {
       "id": "claim_c336034629a24c8cb4bb33478e3d9690",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://apps/volume-bridge/driver/Driver.cpp#L124-L153",
-          "version": "repo-lines-v1:sha256:92374753ab44b7c1237efbdf828124fc8ac9fd037f9b97dfea429256ee1ea5d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwOTk0ZThhY2ZkZGU5NmQ2ZGJkODM0ZmNiNjU5MDdkNjE4NTAyMGYyNzgwYzE0NTFhZDkyMTgzMWEwMmUxYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YTEwZDQ2OTZhNmEzMGE5MjQ2NDAxMjM5NGNiN2I0Y2Q1YmY5YmJlODY5Yzk2MWE0MjIwMmQ1M2U3Zjk5ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiODFmZWM3NzdiNmJiOGNlNDBhZTZkMWFlNWJiZjM4YmI4ZWIwMDNjMTNlYTg1NzVjNTlhOWVlNmYxNGZhZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkOTY1YjgzZTUwYjRhODU0N2M5ZmQyMjFmZDBjOWQwZWUxOWYyNTUzZTY5ZTJkZGZjYTgwZDkzMjZlMzc0ZjcifQ"
+          "version": "repo-lines-v1:sha256:57f2c24fe47b3afe5e944ab85e9f4dbadd242a62fcb68a9e26892112de8ee523:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwOTk0ZThhY2ZkZGU5NmQ2ZGJkODM0ZmNiNjU5MDdkNjE4NTAyMGYyNzgwYzE0NTFhZDkyMTgzMWEwMmUxYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YTEwZDQ2OTZhNmEzMGE5MjQ2NDAxMjM5NGNiN2I0Y2Q1YmY5YmJlODY5Yzk2MWE0MjIwMmQ1M2U3Zjk5ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiODFmZWM3NzdiNmJiOGNlNDBhZTZkMWFlNWJiZjM4YmI4ZWIwMDNjMTNlYTg1NzVjNTlhOWVlNmYxNGZhZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkOTY1YjgzZTUwYjRhODU0N2M5ZmQyMjFmZDBjOWQwZWUxOWYyNTUzZTY5ZTJkZGZjYTgwZDkzMjZlMzc0ZjcifQ"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://apps/volume-bridge/native/Protocol.hpp",
-          "version": "repo-file-v1:sha256:182cc37429a8e64ff321558da52ff1a7a91d1b12dc94e1742cf2dae9d05086ab"
+          "version": "repo-file-v1:sha256:818af674e8241be8ade7e86d10fb208843b98862d50b24679e664a99eda07ddd"
         }
       ]
     },
@@ -89,6 +89,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2027-01-01T06:25:49.728Z"
+    "at": "2027-01-01T16:31:53.390Z"
   }
 }

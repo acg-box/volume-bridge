@@ -5,19 +5,23 @@ description: Rust routing decisions, authenticated XPC attachment, output switch
 tags: [routing, xpc, sleep, wake, lifecycle]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:25:49.728Z
+    at: 2027-01-01T16:31:53.390Z
 sources:
   - id: openwiki-source-349ac7cf64b4e7ebc4729582
     resource: repo://apps/volume-bridge/driver/Driver.cpp
+  - id: openwiki-source-7a55b95fdb8c8ab883443bc9
+    resource: repo://apps/volume-bridge/native/Protocol.hpp
   - id: openwiki-source-6efb4901588b16a31d00a974
     resource: repo://apps/volume-bridge/native/Service.mm
+  - id: openwiki-source-32077921afbb26769fef6bc3
+    resource: repo://apps/volume-bridge/packaging/Driver-Info.plist.in
   - id: openwiki-source-1bef25bc2e131823dd1d9d12
     resource: repo://apps/volume-bridge/src/display.rs
   - id: openwiki-source-69a3b23c1cfb118e7aa59f45
     resource: repo://apps/volume-bridge/src/main.rs
   - id: openwiki-source-a2038a92fe0c7f97a6aab8d9
     resource: repo://apps/volume-bridge/src/route.rs
-generated: { by: "codex", at: "2027-01-01T06:25:49.728Z" }
+generated: { by: "codex", at: "2027-01-01T16:31:53.390Z" }
 ---
 
 # Device routing, reconnects, and sleep
@@ -53,7 +57,7 @@ from that endpoint's registration.
 ## XPC attachment and authentication
 
 The system launch daemon provides the Mach service
-`com.acgbox.volumebridge.service`. The driver sends an attachment message with a
+`box.acg.volumebridge.service`. The driver sends an attachment message with a
 shared-memory handle and a generation token every two seconds. Audio samples
 travel through the shared ring, not through XPC messages.
 
