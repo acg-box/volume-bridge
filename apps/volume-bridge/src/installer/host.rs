@@ -14,8 +14,8 @@ use serde::{Serialize, de::DeserializeOwned};
 use serde_json::Value;
 
 use crate::installer::{
-	BINARY, LABEL, PROXY_UID, Result,
-	model::{Device, HardwareVolume},
+	BINARY, LABEL, LEGACY_LABEL, Result,
+	model::{self, Device, HardwareVolume},
 };
 
 unsafe extern "C" {
@@ -26,6 +26,7 @@ static DESKTOP: OnceLock<Desktop> = OnceLock::new();
 
 pub(super) struct Session {
 	_lock: File,
+	_legacy_lock: Option<File>,
 	directory: PathBuf,
 }
 impl Drop for Session {
@@ -52,13 +53,21 @@ pub(super) fn root_lock() -> Result<Session> {
 		.read(true)
 		.write(true)
 		.mode(0o600)
-		.open("/var/run/com.acgbox.volumebridge.installer.lock")?;
+		.open("/var/run/box.acg.volumebridge.installer.lock")?;
+	// Share an existing lock with a running installer from the previous namespace.
+	let legacy = match File::open("/var/run/com.acgbox.volumebridge.installer.lock") {
+		Ok(lock) => Some(lock),
+		Err(error) if error.kind() == ErrorKind::NotFound => None,
+		Err(error) => return Err(error.into()),
+	};
 
-	match file.try_lock() {
-		Ok(()) => {},
-		Err(TryLockError::WouldBlock) =>
-			return Err("Another VolumeBridge installation is in progress.".into()),
-		Err(TryLockError::Error(error)) => return Err(error.into()),
+	for lock in [&file].into_iter().chain(&legacy) {
+		match lock.try_lock() {
+			Ok(()) => {},
+			Err(TryLockError::WouldBlock) =>
+				return Err("Another VolumeBridge installation is in progress.".into()),
+			Err(TryLockError::Error(error)) => return Err(error.into()),
+		}
 	}
 
 	let (uid, user) = console_user()?;
@@ -70,7 +79,7 @@ pub(super) fn root_lock() -> Result<Session> {
 
 	mkdir(&directory, 0o755)?;
 
-	let session = Session { _lock: file, directory };
+	let session = Session { _lock: file, _legacy_lock: legacy, directory };
 	let helper = session.directory.join("volume-bridge");
 
 	fs::copy(env::current_exe()?, &helper)?;
@@ -141,12 +150,20 @@ pub(super) fn audio(command: &str, uid: &str, value: Option<&str>) -> Result<()>
 	Ok(())
 }
 
-pub(super) fn mute(value: bool) -> Result<()> {
-	audio("mute", PROXY_UID, Some(if value { "1" } else { "0" }))
+pub(super) fn mute_existing_proxy() -> Result<()> {
+	if let Some(proxy) = model::proxy(&devices()?) {
+		mute(&proxy.uid, true)?;
+	}
+
+	Ok(())
 }
 
-pub(super) fn volume(value: f32) -> Result<()> {
-	audio("volume", PROXY_UID, Some(&value.to_string()))
+pub(super) fn mute(uid: &str, value: bool) -> Result<()> {
+	audio("mute", uid, Some(if value { "1" } else { "0" }))
+}
+
+pub(super) fn volume(uid: &str, value: f32) -> Result<()> {
+	audio("volume", uid, Some(&value.to_string()))
 }
 
 pub(super) fn console_user() -> Result<(u32, String)> {
@@ -212,8 +229,37 @@ pub(super) fn remove(path: &Path) -> Result<()> {
 	Ok(())
 }
 
-pub(super) fn stop_service() -> Result<()> {
-	let target = format!("system/{LABEL}");
+pub(super) fn stop_services() -> Result<()> {
+	stop_service(LABEL)?;
+
+	stop_service(LEGACY_LABEL)
+}
+
+pub(super) fn restart_audio() -> Result<()> {
+	run("/usr/bin/killall", &["coreaudiod"])
+}
+
+pub(super) fn wait_for_proxy(uid: &str) -> Result<()> {
+	let deadline = Instant::now() + Duration::from_secs(25);
+
+	while Instant::now() < deadline {
+		if devices()?.iter().any(|device| device.uid == uid) {
+			let reply = user_capture(Path::new(BINARY), &["status"])?;
+			let status: Value = serde_json::from_str(&reply)?;
+
+			if status["driver_connected"].as_u64() == Some(1) {
+				return Ok(());
+			}
+		}
+
+		thread::sleep(Duration::from_millis(250));
+	}
+
+	Err("The audio driver did not become ready. The previous installation will be restored.".into())
+}
+
+fn stop_service(label: &str) -> Result<()> {
+	let target = format!("system/{label}");
 
 	if Command::new("/bin/launchctl").args(["print", &target]).output()?.status.success() {
 		run("/bin/launchctl", &["bootout", &target])?;
@@ -230,29 +276,6 @@ pub(super) fn stop_service() -> Result<()> {
 	}
 
 	Ok(())
-}
-
-pub(super) fn restart_audio() -> Result<()> {
-	run("/usr/bin/killall", &["coreaudiod"])
-}
-
-pub(super) fn wait_for_proxy() -> Result<()> {
-	let deadline = Instant::now() + Duration::from_secs(25);
-
-	while Instant::now() < deadline {
-		if devices()?.iter().any(|device| device.uid == PROXY_UID) {
-			let reply = user_capture(Path::new(BINARY), &["status"])?;
-			let status: Value = serde_json::from_str(&reply)?;
-
-			if status["driver_connected"].as_u64() == Some(1) {
-				return Ok(());
-			}
-		}
-
-		thread::sleep(Duration::from_millis(250));
-	}
-
-	Err("The audio driver did not become ready. The previous installation will be restored.".into())
 }
 
 fn user_capture(program: &Path, args: &[&str]) -> Result<String> {

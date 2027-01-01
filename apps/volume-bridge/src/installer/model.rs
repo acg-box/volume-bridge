@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
 	display,
-	installer::{PROXY_UID, Result},
+	installer::{LEGACY_PROXY_UID, PROXY_UID, Result},
 };
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -45,7 +45,7 @@ impl InstallState {
 			|| self.uid < 501
 			|| self.user.is_empty()
 			|| self.target_uid.is_empty()
-			|| self.target_uid == PROXY_UID
+			|| is_proxy(&self.target_uid)
 			|| self.original_hardware_volume.is_some_and(|value| value > 100)
 		{
 			return Err("The installation receipt is invalid. No files were removed.".into());
@@ -67,6 +67,18 @@ pub(super) struct Snapshot {
 pub(super) struct HardwareVolume {
 	pub hardware_volume: u32,
 	pub maximum: u32,
+}
+
+pub(super) fn is_proxy(uid: &str) -> bool {
+	matches!(uid, PROXY_UID | LEGACY_PROXY_UID)
+}
+
+pub(super) fn proxy(devices: &[Device]) -> Option<&Device> {
+	devices.iter().find(|device| is_proxy(&device.uid))
+}
+
+pub(super) fn updated_uid(uid: &str) -> &str {
+	if is_proxy(uid) { PROXY_UID } else { uid }
 }
 
 pub(super) fn target(devices: &[Device]) -> Result<&Device> {
@@ -91,7 +103,36 @@ pub(super) fn saved_output<'a>(devices: &'a [Device], uid: &str) -> Option<&'a D
 
 #[cfg(test)]
 mod tests {
-	use crate::installer::model::{self, Device, InstallState};
+	use crate::installer::{
+		LEGACY_PROXY_UID, PROXY_UID,
+		model::{self, Device, InstallState},
+	};
+
+	#[test]
+	fn update_routes_to_the_new_proxy_and_restore_the_original_on_rollback() {
+		let old = Device {
+			id: 1,
+			uid: LEGACY_PROXY_UID.into(),
+			name: "VolumeBridge".into(),
+			channels: 2,
+			transport: 0,
+			default: true,
+			system_default: true,
+			volume: 0.375,
+			mute: 1,
+		};
+		let devices = [old];
+		let saved = model::proxy(&devices).expect("legacy proxy");
+
+		assert_eq!((saved.volume, saved.mute), (0.375, 1));
+		assert_eq!(model::updated_uid(&saved.uid), PROXY_UID);
+		assert_eq!(model::updated_uid(PROXY_UID), PROXY_UID);
+		assert_eq!(model::updated_uid("BuiltInSpeakerDevice"), "BuiltInSpeakerDevice");
+		assert_eq!(
+			model::saved_output(&devices, &saved.uid).expect("restored output").uid,
+			LEGACY_PROXY_UID
+		);
+	}
 
 	#[test]
 	fn restore_the_saved_output_only_when_unambiguous() {

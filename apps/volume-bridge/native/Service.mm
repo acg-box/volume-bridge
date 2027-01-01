@@ -305,7 +305,7 @@ void listDevices() {
 }
 int requestStatus() {
   auto semaphore = dispatch_semaphore_create(0);
-  auto queue = dispatch_queue_create("com.acgbox.volumebridge.status", DISPATCH_QUEUE_SERIAL);
+  auto queue = dispatch_queue_create("box.acg.volumebridge.status", DISPATCH_QUEUE_SERIAL);
   auto connection = xpc_connection_create_mach_service(bridge::ServiceName, queue, XPC_CONNECTION_MACH_SERVICE_PRIVILEGED);
   xpc_connection_set_event_handler(connection, ^(xpc_object_t){});
   xpc_connection_resume(connection);
@@ -352,7 +352,7 @@ extern "C" int bridge_initialize(const char* uid) {
   if (SecCodeCopySelf(kSecCSDefaultFlags, &self)) return 1;
   const auto status = SecCodeCopyDesignatedRequirement(self, kSecCSDefaultFlags, &clientRequirement);
   CFRelease(self); if (status) return status;
-  auto queue = dispatch_queue_create("com.acgbox.volumebridge.service.ipc", DISPATCH_QUEUE_SERIAL);
+  auto queue = dispatch_queue_create("box.acg.volumebridge.service.ipc", DISPATCH_QUEUE_SERIAL);
   listener = xpc_connection_create_mach_service(bridge::ServiceName, queue, XPC_CONNECTION_MACH_SERVICE_LISTENER);
   if (!listener) return 1;
   xpc_connection_set_event_handler(listener, ^(xpc_object_t event) {

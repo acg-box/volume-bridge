@@ -22,11 +22,15 @@ const ROOT: &str = "/Library/Application Support/VolumeBridge";
 const BINARY: &str = "/Library/Application Support/VolumeBridge/bin/volume-bridge";
 const STATE: &str = "/Library/Application Support/VolumeBridge/install-state.json";
 const DRIVER: &str = "/Library/Audio/Plug-Ins/HAL/VolumeBridge.driver";
-const LABEL: &str = "com.acgbox.volumebridge.service";
-const LAUNCH_FILE: &str = "/Library/LaunchDaemons/com.acgbox.volumebridge.service.plist";
+const LABEL: &str = "box.acg.volumebridge.service";
+const LAUNCH_FILE: &str = "/Library/LaunchDaemons/box.acg.volumebridge.service.plist";
 const LOGS: &str = "/Library/Logs/VolumeBridge";
 const TRANSACTION: &str = "/Library/Application Support/VolumeBridge Transaction";
-const PROXY_UID: &str = "com.acgbox.volumebridge.lg-output.v1";
+const PROXY_UID: &str = "box.acg.volumebridge.lg-output.v1";
+// Read the identities shipped through 0.2.3 only for upgrade, removal and rollback.
+const LEGACY_LABEL: &str = "com.acgbox.volumebridge.service";
+const LEGACY_LAUNCH_FILE: &str = "/Library/LaunchDaemons/com.acgbox.volumebridge.service.plist";
+const LEGACY_PROXY_UID: &str = "com.acgbox.volumebridge.lg-output.v1";
 
 struct Calibration<'a> {
 	state: &'a InstallState,
@@ -34,11 +38,11 @@ struct Calibration<'a> {
 }
 impl Controls for Calibration<'_> {
 	fn mute(&mut self, value: bool) -> Result<()> {
-		host::mute(value)
+		host::mute(PROXY_UID, value)
 	}
 
 	fn volume(&mut self, value: f32) -> Result<()> {
-		host::volume(value)
+		host::volume(PROXY_UID, value)
 	}
 
 	fn hardware(&mut self, value: u32) -> Result<()> {
@@ -50,7 +54,7 @@ impl Controls for Calibration<'_> {
 
 		if !self.snapshot.had_install
 			|| old.is_some_and(|device| {
-				device.uid == PROXY_UID || device.uid == self.snapshot.target_uid
+				model::is_proxy(&device.uid) || device.uid == self.snapshot.target_uid
 			}) {
 			host::audio("select", PROXY_UID, None)?;
 		} else if let Some(old) = old {
@@ -89,7 +93,7 @@ fn read_state() -> Result<Option<InstallState>> {
 
 		return Ok(Some(state));
 	}
-	if [ROOT, DRIVER, LAUNCH_FILE].iter().any(|path| Path::new(path).exists()) {
+	if [ROOT, DRIVER, LAUNCH_FILE, LEGACY_LAUNCH_FILE].iter().any(|path| Path::new(path).exists()) {
 		return Err(
 			"Existing files have no VolumeBridge ownership receipt. No files were changed.".into(),
 		);
@@ -172,7 +176,8 @@ fn complete(result: Result<()>, snapshot: &Snapshot) -> Result<()> {
 }
 
 fn install_files(payload: &Path, state: &InstallState) -> Result<()> {
-	host::stop_service()?;
+	host::stop_services()?;
+	host::remove(Path::new(LEGACY_LAUNCH_FILE))?;
 	host::mkdir(Path::new(ROOT), 0o755)?;
 	host::mkdir(&Path::new(ROOT).join("bin"), 0o755)?;
 	host::mkdir(Path::new(LOGS), 0o750)?;
@@ -193,7 +198,7 @@ fn install_files(payload: &Path, state: &InstallState) -> Result<()> {
 	host::run("/bin/launchctl", &["bootstrap", "system", LAUNCH_FILE])?;
 	host::restart_audio()?;
 
-	host::wait_for_proxy()
+	host::wait_for_proxy(PROXY_UID)
 }
 
 fn write_launch_file(state: &InstallState) -> Result<()> {
@@ -212,7 +217,7 @@ fn write_launch_file(state: &InstallState) -> Result<()> {
 }
 
 fn configure(state: &InstallState, snapshot: &Snapshot) -> Result<()> {
-	let previous = snapshot.devices.iter().find(|device| device.uid == PROXY_UID);
+	let previous = model::proxy(&snapshot.devices);
 	let mut controls = Calibration { state, snapshot };
 
 	calibration::apply(
@@ -226,7 +231,7 @@ fn configure(state: &InstallState, snapshot: &Snapshot) -> Result<()> {
 	if snapshot.had_install
 		&& let Some(system) = snapshot.devices.iter().find(|device| device.system_default)
 	{
-		host::audio("select-system", &system.uid, None)?;
+		host::audio("select-system", model::updated_uid(&system.uid), None)?;
 	}
 	if host::hardware(&state.target_uid, None)? != 100 {
 		return Err("Final hardware calibration failed.".into());
@@ -264,10 +269,7 @@ fn uninstall() -> Result<()> {
 }
 
 fn remove_installation(state: &InstallState) -> Result<()> {
-	if host::devices()?.iter().any(|device| device.uid == PROXY_UID) {
-		host::mute(true)?;
-	}
-
+	host::mute_existing_proxy()?;
 	host::hardware(&state.target_uid, state.original_hardware_volume)?;
 
 	let devices = host::devices()?;
@@ -283,9 +285,9 @@ fn remove_installation(state: &InstallState) -> Result<()> {
 		host::audio("select-system", &system.uid, None)?;
 	}
 
-	host::stop_service()?;
+	host::stop_services()?;
 
-	for path in [LAUNCH_FILE, DRIVER, ROOT] {
+	for path in [LAUNCH_FILE, LEGACY_LAUNCH_FILE, DRIVER, ROOT] {
 		host::remove(Path::new(path))?;
 	}
 

@@ -33,7 +33,7 @@ if (action === 'build') {
     '--sign',
     identity,
     '--identifier',
-    'com.acgbox.volumebridge.driver',
+    'box.acg.volumebridge.driver',
     resolve(build, 'VolumeBridge.driver'),
   ]);
   run('/usr/bin/codesign', [
@@ -41,7 +41,7 @@ if (action === 'build') {
     '--sign',
     identity,
     '--identifier',
-    'com.acgbox.volumebridge.service',
+    'box.acg.volumebridge.service',
     resolve(root, 'target/release/volume-bridge'),
   ]);
 } else {
